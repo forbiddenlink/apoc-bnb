@@ -30,12 +30,12 @@ export function FolioHero() {
 
   return (
     <section id="reserve" className="relative">
-      <div className="mx-auto w-full max-w-[80rem] px-5 pb-12 pt-24 md:px-10 md:pt-28">
+      <div className="mx-auto w-full max-w-[80rem] px-5 pb-12 pt-24 md:px-10 md:pt-24">
         <p className="folio-label mb-3 flex flex-wrap gap-x-4">
           <span className="placard-block">Sector intake</span>
           <span className="self-center">DEFCON 3: weekends filling up fast</span>
         </p>
-        <h1 className="folio-display text-[clamp(3.25rem,9vw,7.5rem)]">
+        <h1 className="folio-display text-[clamp(3.25rem,8vw,6.5rem)]">
           The world
           <br />
           ended.
@@ -50,7 +50,7 @@ export function FolioHero() {
           <form
             onSubmit={handleReserve}
             aria-label="Reserve a bunker"
-            className="placard placard-concrete rivets flex flex-col justify-center p-6 text-xl leading-[2.4] md:p-8 md:text-2xl md:leading-[2.3]"
+            className="placard placard-concrete rivets flex flex-col justify-center p-6 pr-16 text-xl leading-[2.4] md:p-8 md:text-2xl md:leading-[2.3]"
           >
             <p className="folio-label mb-1 leading-normal">
               Form 1-A. Print legibly. Survivors only.
