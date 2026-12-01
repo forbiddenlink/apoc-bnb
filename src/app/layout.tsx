@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Geist, Geist_Mono, Black_Ops_One, Bodoni_Moda, Hanken_Grotesk } from "next/font/google";
+import { Allerta_Stencil, IBM_Plex_Mono, IBM_Plex_Sans_Condensed } from "next/font/google";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import "./globals.css";
 import { ApocAiChat } from "@/components/chat/ApocAiChat";
@@ -18,36 +18,24 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { PostHogProvider } from "@/components/PostHogProvider";
 import { getSiteUrl } from "@/lib/site-url";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-// Stencil / spray display face for the survival-listing signature.
-// Local font binary unavailable in-repo; next/font/google mirrors the
-// existing Geist loading pattern and self-hosts the file at build time.
-const stencilDisplay = Black_Ops_One({
+// Fallout-shelter placard type: stencil display, condensed text, mono for readings and codes.
+const stencilDisplay = Allerta_Stencil({
   variable: "--font-stencil",
   weight: "400",
   subsets: ["latin"],
   display: "swap",
 });
 
-// Home "folio" concept: Bodoni Moda for the grand-hotel header, Hanken Grotesk for body.
-const folioDisplay = Bodoni_Moda({
-  variable: "--font-folio-display",
+const plexSans = IBM_Plex_Sans_Condensed({
+  variable: "--font-plex-sans",
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
-  style: ["normal", "italic"],
   display: "swap",
 });
 
-const folioBody = Hanken_Grotesk({
-  variable: "--font-folio-body",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  weight: ["400", "500", "700"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -115,7 +103,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${stencilDisplay.variable} ${folioDisplay.variable} ${folioBody.variable} antialiased`}
+        className={`${plexSans.variable} ${plexMono.variable} ${stencilDisplay.variable} antialiased`}
       >
         <a
           href="#main-content"

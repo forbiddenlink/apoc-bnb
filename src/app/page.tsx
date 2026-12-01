@@ -12,7 +12,7 @@ import { Navbar } from '@/components/layout/Navbar'
 export default function Home() {
   return (
     <>
-      <div style={{ fontFamily: 'var(--font-geist-sans), sans-serif' }}>
+      <div style={{ fontFamily: 'var(--font-sans), sans-serif' }}>
         <Navbar variant="folio" />
       </div>
       <div className="folio min-h-screen overflow-x-clip">
@@ -27,7 +27,7 @@ export default function Home() {
         <FolioFooter />
         <PinnedCta />
       </div>
-      <div style={{ fontFamily: 'var(--font-geist-sans), sans-serif' }}>
+      <div style={{ fontFamily: 'var(--font-sans), sans-serif' }}>
         <MobileBottomNav />
       </div>
     </>

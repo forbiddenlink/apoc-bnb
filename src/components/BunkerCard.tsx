@@ -7,6 +7,7 @@ import { Bunker } from "@/types";
 import { FavoriteButton } from "@/components/ui/FavoriteButton";
 import { CompareButton } from "@/components/ui/CompareButton";
 import { cn } from "@/lib/utils";
+import { sectorCode } from "@/components/home/geiger";
 
 interface BunkerCardProps {
     bunker: Bunker;
@@ -83,8 +84,11 @@ export function BunkerCard({
                                 <div className="folio-label flex items-center gap-1.5 text-muted-foreground mb-1">
                                     <MapPin className="h-3 w-3" />
                                     <span>{bunker.location.region}</span>
+                                    <span className="ml-1 border-2 border-[var(--soot)] px-1 font-mono font-bold text-[var(--soot)]">
+                                        {sectorCode(bunker.id)}
+                                    </span>
                                 </div>
-                                <h3 className="font-[family-name:var(--font-folio-display)] text-xl font-bold leading-tight line-clamp-1">
+                                <h3 className="font-[family-name:var(--font-stencil)] text-xl font-bold leading-tight line-clamp-1">
                                     {bunker.title}
                                 </h3>
                             </div>

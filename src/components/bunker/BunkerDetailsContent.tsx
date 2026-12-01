@@ -310,7 +310,7 @@ export function BunkerDetailsContent({ bunker, reviews }: BunkerDetailsContentPr
                         {/* Host Dossier */}
                         <ScrollReveal>
                             <div className="relative p-6 bg-muted border border-border">
-                                <div className="absolute top-2 right-2 folio-label text-muted-foreground/50 rotate-3">
+                                <div className="absolute top-2 right-2 folio-label text-muted-foreground rotate-3">
                                     CLASSIFIED
                                 </div>
                                 <div className="flex items-start gap-4">

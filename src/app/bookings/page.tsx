@@ -71,7 +71,7 @@ function BookingCard({ booking, index }: { booking: Booking; index: number }) {
                         <status.icon className="h-3.5 w-3.5" />
                         {status.label}
                     </span>
-                    <h3 className="font-[family-name:var(--font-folio-display)] text-2xl font-bold leading-tight">
+                    <h3 className="font-[family-name:var(--font-stencil)] text-2xl font-bold leading-tight">
                         {booking.bunkerName}
                     </h3>
                 </div>

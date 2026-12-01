@@ -143,7 +143,7 @@ export default function ProfilePage() {
                                     <div className="border border-[var(--soot)] bg-[var(--vellum)] p-2">
                                         <item.icon className="h-4 w-4" />
                                     </div>
-                                    <span className="font-[family-name:var(--font-folio-display)] text-xl font-semibold">{item.label}</span>
+                                    <span className="font-[family-name:var(--font-stencil)] text-xl font-semibold">{item.label}</span>
                                 </div>
                                 <div className="flex items-center gap-3 relative z-10">
                                     {item.count !== undefined && item.count > 0 && (

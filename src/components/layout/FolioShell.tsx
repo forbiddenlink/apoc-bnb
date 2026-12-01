@@ -20,7 +20,7 @@ export function FolioShell({
 }) {
   return (
     <>
-      <div style={{ fontFamily: 'var(--font-geist-sans), sans-serif' }}>
+      <div style={{ fontFamily: 'var(--font-sans), sans-serif' }}>
         <Navbar variant="folio" />
       </div>
       <div className="folio folio-inner min-h-screen overflow-x-clip">
@@ -36,7 +36,7 @@ export function FolioShell({
           </div>
         )}
       </div>
-      <div style={{ fontFamily: 'var(--font-geist-sans), sans-serif' }}>
+      <div style={{ fontFamily: 'var(--font-sans), sans-serif' }}>
         <MobileBottomNav />
       </div>
     </>

@@ -37,8 +37,8 @@
 
   --radius: 0.25rem; /* Sharper corners for tactical feel */
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
 
   /* ======================== */
   /* Typography Scale */
@@ -163,6 +163,7 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
   background-image:
     radial-gradient(
       circle at 50% 0%,
@@ -900,20 +901,29 @@ body {
 /* ======================== */
 :root {
   /* Folio palette, global so shared chrome (chat launcher) can use it too. */
-  --vellum: #f1eadb;
-  --soot: #15130f;
-  --bone: #e6dcc6;
-  --ash: #5e574a;
-  --oxide: #8c3a1c;
-  --geiger: #c8f03a;
+  /* Fallout-shelter placard palette. Names kept from the first folio so every
+     component picks it up: vellum = hazard yellow field, soot = black ink,
+     bone = concrete panel, ash = muted ink, oxide = alert ink (red, darkened
+     from the brief's #D1262B because that fails as text on yellow, 3.18:1),
+     geiger = yellow used on black plates. safe and alert are FILLS only, always
+     with white text (5.38:1 and 5.22:1). Never set them as text on yellow. */
+  --vellum: #f5c400;
+  --soot: #0b0b0b;
+  --bone: #b9b6ae;
+  --ash: #2a2822;
+  --oxide: #8f1318;
+  --geiger: #f5c400;
+  --safe: #1f7a3a;
+  --alert: #d1262b;
 }
 .folio {
   background-color: var(--vellum);
   color: var(--soot);
-  font-family: var(--font-folio-body), system-ui, sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  font-family: var(--font-plex-sans), system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
   position: relative;
+  font-synthesis: none;
 }
 .folio::before {
   /* Paper grain, under 6% opacity */
@@ -921,19 +931,19 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.05;
+  opacity: 0.07;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .folio-display {
-  font-family: var(--font-folio-display), serif;
-  font-weight: 700;
+  font-family: var(--font-stencil), sans-serif;
+  font-weight: 400;
   text-transform: uppercase;
-  line-height: 0.92;
-  letter-spacing: -0.01em;
+  line-height: 0.9;
+  letter-spacing: 0.01em;
   text-wrap: balance;
 }
 .folio-label {
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-plex-mono), monospace;
   font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1030,3 +1040,50 @@ body {
 
 /* folio pages: neon glow shadows from shared buttons do not belong on paper */
 .folio-inner [class*="shadow-[0_0_"] { box-shadow: none; }
+
+/* ======================== */
+/* Placard system           */
+/* Square plates, 2px black frames, corner rivets, concrete noise. */
+/* ======================== */
+.placard {
+  position: relative;
+  background: var(--vellum);
+  color: var(--soot);
+  border: 2px solid var(--soot);
+  border-radius: 0;
+}
+.placard-concrete {
+  background-color: var(--bone);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='0.18'/%3E%3C/svg%3E");
+}
+/* Four rivets: radial dots in the corners, no extra markup. */
+.rivets {
+  --rv: radial-gradient(circle at center, var(--soot) 0 3px, transparent 3.5px);
+  background-image: var(--rv), var(--rv), var(--rv), var(--rv);
+  background-size: 14px 14px;
+  background-repeat: no-repeat;
+  background-position: 6px 6px, calc(100% - 6px) 6px, 6px calc(100% - 6px), calc(100% - 6px) calc(100% - 6px);
+}
+.placard-block {
+  display: inline-block;
+  background: var(--soot);
+  color: var(--geiger);
+  padding: 0.05em 0.3em;
+}
+.fill-safe {
+  background: var(--safe);
+  color: #fff;
+}
+.fill-alert {
+  background: var(--alert);
+  color: #fff;
+}
+/* Geiger needle: stepped, never eased. Reduced motion shows the static reading. */
+.geiger-needle {
+  transition: transform 90ms steps(1, end);
+}
+@media (prefers-reduced-motion: reduce) {
+  .geiger-needle {
+    transition: none;
+  }
+}

@@ -17,7 +17,7 @@ export function StaffPlates() {
         {hosts.map((h, i) => (
           <li key={h.id} className={offsets[i]}>
             <div className="flex max-w-xl items-baseline gap-4 border-2 border-[var(--soot)] bg-[var(--bone)] px-5 py-3 shadow-[4px_4px_0_var(--soot)]">
-              <span className="font-[family-name:var(--font-folio-display)] text-2xl font-bold">
+              <span className="font-[family-name:var(--font-stencil)] text-2xl font-bold">
                 {h.name}
               </span>
               <span
