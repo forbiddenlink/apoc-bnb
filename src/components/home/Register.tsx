@@ -80,7 +80,7 @@ export function Register() {
                   <span className="folio-label w-6 text-[var(--ash)]">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span className="font-[family-name:var(--font-folio-display)] text-xl font-semibold md:text-2xl">
+                  <span className="font-[family-name:var(--font-stencil)] text-xl font-semibold md:text-2xl">
                     {b.title}
                   </span>
                   <span
@@ -122,7 +122,7 @@ export function Register() {
               </div>
               <figcaption className="mt-3">
                 <span className="folio-label text-[var(--ash)]">{preview.location.region}</span>
-                <span className="mt-1 block font-[family-name:var(--font-folio-display)] text-2xl font-semibold">
+                <span className="mt-1 block font-[family-name:var(--font-stencil)] text-2xl font-semibold">
                   {preview.title}
                 </span>
                 <span className="block text-[var(--ash)]">{preview.description}</span>

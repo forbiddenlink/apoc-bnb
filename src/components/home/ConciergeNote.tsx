@@ -7,7 +7,7 @@ export function ConciergeNote() {
       <div className="max-w-2xl md:ml-[12%] md:rotate-[-1deg]">
         <h2
           id="note-h"
-          className="font-[family-name:var(--font-folio-display)] text-[clamp(2rem,4vw,3.25rem)] italic leading-tight"
+          className="font-[family-name:var(--font-stencil)] text-[clamp(2rem,4vw,3.25rem)] leading-tight"
         >
           The concierge is always on the radio.
         </h2>

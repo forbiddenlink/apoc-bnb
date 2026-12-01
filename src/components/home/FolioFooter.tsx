@@ -12,7 +12,7 @@ export function FolioFooter() {
   return (
     <footer className="relative overflow-hidden bg-[var(--soot)] pb-mobile-nav text-[var(--vellum)] md:pb-0">
       <div className="mx-auto max-w-[90rem] px-5 pt-16 md:px-10">
-        <p className="font-[family-name:var(--font-folio-display)] text-2xl italic md:text-4xl">
+        <p className="font-[family-name:var(--font-stencil)] text-2xl md:text-4xl">
           Survival is luxury. Checkout is at dawn, if there is one.
         </p>
         <nav aria-label="Footer" className="mt-8 flex flex-wrap gap-x-8 gap-y-2">

@@ -120,7 +120,7 @@ function BunkerListItem({
                     <div className="flex min-w-0 flex-1 flex-col justify-between">
                         <div>
                             <div className="flex items-start justify-between gap-2">
-                                <h3 className="line-clamp-2 font-[family-name:var(--font-folio-display)] text-lg font-bold leading-tight md:text-xl">
+                                <h3 className="line-clamp-2 font-[family-name:var(--font-stencil)] text-lg font-bold leading-tight md:text-xl">
                                     {bunker.title}
                                 </h3>
                                 <span className="flex flex-shrink-0 items-center gap-1">
@@ -164,7 +164,7 @@ export default function SearchPage() {
 
     return (
         <>
-            <div style={{ fontFamily: 'var(--font-geist-sans), sans-serif' }}>
+            <div style={{ fontFamily: 'var(--font-sans), sans-serif' }}>
                 <Navbar variant="folio" />
             </div>
             <div id="main-content" className="folio folio-inner flex min-h-screen flex-col overflow-x-clip">
@@ -271,7 +271,7 @@ export default function SearchPage() {
             </div>
             </div>
 
-            <div style={{ fontFamily: 'var(--font-geist-sans), sans-serif' }}>
+            <div style={{ fontFamily: 'var(--font-sans), sans-serif' }}>
                 <MobileBottomNav />
             </div>
 

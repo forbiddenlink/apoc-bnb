@@ -109,7 +109,7 @@ function FooterLink({
                             "Satellite uplink required. Check back after next supply drop.",
                     })
                 }
-                className="text-sm text-muted-foreground hover:text-primary transition-colors text-left group"
+                className="inline-block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors text-left group"
             >
                 <span className="relative">
                     {label}
@@ -122,7 +122,7 @@ function FooterLink({
     return (
         <Link
             href={href}
-            className="text-sm text-muted-foreground hover:text-primary transition-colors group"
+            className="inline-block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors group"
         >
             <span className="relative">
                 {label}
@@ -222,14 +222,14 @@ export function Footer() {
                 -45deg,
                 transparent,
                 transparent 10px,
-                rgba(241, 234, 219, 0.3) 10px,
-                rgba(241, 234, 219, 0.3) 20px
+                rgba(245, 196, 0, 0.3) 10px,
+                rgba(245, 196, 0, 0.3) 20px
               )`,
                             backgroundSize: "40px 40px",
                         }}
                     />
                     <div className="container mx-auto px-4 relative z-10">
-                        <div className="flex items-center justify-center gap-3 text-secondary text-sm font-mono">
+                        <div className="flex items-center justify-center gap-3 text-[var(--geiger)] text-sm font-mono">
                             <AlertTriangle className="h-4 w-4 animate-pulse" />
                             <GlitchingWarningText />
                             <AlertTriangle className="h-4 w-4 animate-pulse" />

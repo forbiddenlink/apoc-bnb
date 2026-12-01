@@ -29,7 +29,7 @@ function NavLink({
             className={cn(
                 "relative transition-colors duration-200 group py-2 whitespace-nowrap",
                 className,
-                folio ? "hover:text-[#15130f]" : "hover:text-primary"
+                folio ? "hover:text-[#0b0b0b]" : "hover:text-primary"
             )}
         >
             <span className="relative z-10">{children}</span>
@@ -38,7 +38,7 @@ function NavLink({
                 className={cn(
                     "absolute bottom-0 left-0 w-0 h-px group-hover:w-full transition-all duration-300 ease-out",
                     folio
-                        ? "bg-[#15130f]"
+                        ? "bg-[#0b0b0b]"
                         : "bg-primary shadow-[0_0_8px_rgba(57,255,20,0.5)]"
                 )}
             />
@@ -66,7 +66,7 @@ function GlitchLogo({ isScrolled, folio }: { isScrolled: boolean; folio?: boolea
                 className={cn(
                     "text-2xl font-black uppercase tracking-[0.3em] text-white transition-all duration-300 whitespace-nowrap",
                     isScrolled && "text-xl tracking-[0.25em]",
-                    folio && "text-[#15130f] text-xl lg:text-2xl tracking-[0.2em] lg:tracking-[0.3em]",
+                    folio && "text-[#0b0b0b] text-xl lg:text-2xl tracking-[0.2em] lg:tracking-[0.3em]",
                     isGlitching && "animate-glitch"
                 )}
             >
@@ -111,10 +111,10 @@ function ScanLineButton({
                 type="button"
                 onClick={onClick}
                 className={cn(
-                    "items-center gap-2 px-4 py-2 font-mono text-xs font-bold uppercase tracking-[0.14em] whitespace-nowrap transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15130f]",
+                    "items-center gap-2 px-4 py-2 font-mono text-xs font-bold uppercase tracking-[0.14em] whitespace-nowrap transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0b0b]",
                     variant === "tactical-gold"
-                        ? "flex bg-[#15130f] text-[#c8f03a]"
-                        : "flex border border-[#15130f] text-[#15130f]",
+                        ? "flex bg-[#0b0b0b] text-[#f5c400]"
+                        : "flex border border-[#0b0b0b] text-[#0b0b0b]",
                     className
                 )}
             >
@@ -181,14 +181,14 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "folio" 
                 "fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300",
                 navHeight,
                 folio
-                    ? "border-[#15130f]"
+                    ? "border-[#0b0b0b]"
                     : isScrolled
                       ? "border-primary/20 shadow-[0_1px_20px_rgba(57,255,20,0.1)]"
                       : "border-border"
             )}
             style={{
                 backgroundColor: folio
-                    ? `rgba(241, 234, 219, ${Math.max(0.94, bgOpacity)})`
+                    ? `rgba(245, 196, 0, ${Math.max(0.94, bgOpacity)})`
                     : `rgba(5, 5, 5, ${bgOpacity})`,
                 backdropFilter: `blur(${blurAmount}px)`,
             }}
@@ -204,7 +204,7 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "folio" 
                     className={cn(
                         "hidden md:flex items-center gap-8 font-light text-sm uppercase tracking-widest text-muted-foreground",
                         folio &&
-                            "gap-4 lg:gap-8 text-xs lg:text-sm tracking-wider lg:tracking-widest text-[#5e574a]"
+                            "gap-4 lg:gap-8 text-xs lg:text-sm tracking-wider lg:tracking-widest text-[#2a2822]"
                     )}
                 >
                     <NavLink href="/search" folio={folio}>Find a Bunker</NavLink>
@@ -264,7 +264,7 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "folio" 
                     </ScanLineButton>
                 </div>
 
-                <MobileMenu buttonClassName={folio ? "text-[#15130f] hover:bg-[#15130f]/10" : undefined} />
+                <MobileMenu buttonClassName={folio ? "text-[#0b0b0b] hover:bg-[#0b0b0b]/10" : undefined} />
             </div>
         </nav>
     );
