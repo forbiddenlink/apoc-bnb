@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/forbiddenlink/apoc-bnb/compare/v1.2.3...v1.3.0) (2026-12-01)
+
+
+### Features
+
+* fallout-shelter placard redesign with dosimeter plate hero ([#131](https://github.com/forbiddenlink/apoc-bnb/issues/131)) ([7d0a3b1](https://github.com/forbiddenlink/apoc-bnb/commit/7d0a3b1c8ffd57b40eb232ef20cb6deac85c67c4))
+
 ## [1.2.3](https://github.com/forbiddenlink/apoc-bnb/compare/v1.2.2...v1.2.3) (2026-11-24)
 
 
