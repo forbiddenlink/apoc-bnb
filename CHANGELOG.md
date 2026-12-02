@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.1](https://github.com/forbiddenlink/apoc-bnb/compare/v1.3.0...v1.3.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** patch transitive minimatch, glob and terser ([#133](https://github.com/forbiddenlink/apoc-bnb/issues/133)) ([ff17168](https://github.com/forbiddenlink/apoc-bnb/commit/ff1716838c253cbd444e8c3bffc79bece4a8908f))
+
 ## [1.3.0](https://github.com/forbiddenlink/apoc-bnb/compare/v1.2.3...v1.3.0) (2026-12-01)
 
 
