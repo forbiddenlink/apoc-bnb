@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.2](https://github.com/forbiddenlink/apoc-bnb/compare/v1.3.1...v1.3.2) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps:** raise cross-spawn floor for GHSA-ghv9-86vm-4v8m ([#135](https://github.com/forbiddenlink/apoc-bnb/issues/135)) ([dbe4d36](https://github.com/forbiddenlink/apoc-bnb/commit/dbe4d36c062098451d5e1b6c3f624d5a8e8592c9))
+
 ## [1.3.1](https://github.com/forbiddenlink/apoc-bnb/compare/v1.3.0...v1.3.1) (2026-12-02)
 
 
