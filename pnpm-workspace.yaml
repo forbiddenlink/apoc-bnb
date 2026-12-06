@@ -17,6 +17,7 @@ overrides:
   vite: '>=8.0.5 <9.0.0'
   'minimatch@10': '>=11.0.8 <12'
   'glob@13': '>=14.0.6 <15'
+  'dompurify': '>=3.5.0 <4'
 
 allowBuilds:
   '@sentry/cli': true
