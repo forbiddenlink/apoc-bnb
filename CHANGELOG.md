@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.3](https://github.com/forbiddenlink/apoc-bnb/compare/v1.3.2...v1.3.3) (2026-12-07)
+
+
+### Bug Fixes
+
+* **release:** request workflows permission on the release app token ([#139](https://github.com/forbiddenlink/apoc-bnb/issues/139)) ([0f201bb](https://github.com/forbiddenlink/apoc-bnb/commit/0f201bbdc1b92b8136b056a693ecea05db73801d))
+
 ## [1.3.2](https://github.com/forbiddenlink/apoc-bnb/compare/v1.3.1...v1.3.2) (2026-12-06)
 
 
