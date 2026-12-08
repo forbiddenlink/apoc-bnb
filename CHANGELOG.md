@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.4](https://github.com/forbiddenlink/apoc-bnb/compare/v1.3.3...v1.3.4) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** raise minimatch override floor to 11.0.10 ([#141](https://github.com/forbiddenlink/apoc-bnb/issues/141)) ([254b8d4](https://github.com/forbiddenlink/apoc-bnb/commit/254b8d4267f05c92da12b95a579b4ec258c8b9b1))
+
 ## [1.3.3](https://github.com/forbiddenlink/apoc-bnb/compare/v1.3.2...v1.3.3) (2026-12-07)
 
 
