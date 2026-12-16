@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.4.0](https://github.com/forbiddenlink/apoc-bnb/compare/v1.3.4...v1.4.0) (2026-12-16)
+
+
+### Features
+
+* **seo:** add llms.txt for AI search ([#143](https://github.com/forbiddenlink/apoc-bnb/issues/143)) ([7172d28](https://github.com/forbiddenlink/apoc-bnb/commit/7172d28fd53c41fd85da130dd2ca5f67d0b42b7c))
+
+
+### Bug Fixes
+
+* **deps:** patch vite and semver advisories ([#145](https://github.com/forbiddenlink/apoc-bnb/issues/145)) ([2da3d90](https://github.com/forbiddenlink/apoc-bnb/commit/2da3d908db7dd3ce3d069f9ef5983ec9f0275e7c))
+
 ## [1.3.4](https://github.com/forbiddenlink/apoc-bnb/compare/v1.3.3...v1.3.4) (2026-12-08)
 
 
