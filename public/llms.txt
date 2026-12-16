@@ -1,0 +1,20 @@
+# Apoc BnB
+
+> A post-apocalyptic Airbnb parody for browsing bunkers, fallout shelters and fortified properties.
+
+A humorous frontend project with no real database. Bookings are simulated and the chat widget gives scripted in-character replies.
+
+## Explore
+- [Search bunkers](https://apoc-bnb.vercel.app/search): browse and filter listings, with a map
+- [Experiences](https://apoc-bnb.vercel.app/experiences): join in-character raid parties
+- [Compare](https://apoc-bnb.vercel.app/compare): compare up to three listings side by side
+- [Favorites](https://apoc-bnb.vercel.app/favorites): saved listings
+- [Bookings](https://apoc-bnb.vercel.app/bookings): the simulated booking flow
+- [Become a host](https://apoc-bnb.vercel.app/host): list your own shelter
+- [Terminal](https://apoc-bnb.vercel.app/terminal): an in-character hacking terminal
+
+## Optional
+- [About](https://apoc-bnb.vercel.app/about): about the project
+- [FAQ](https://apoc-bnb.vercel.app/faq): common questions
+- [Terms](https://apoc-bnb.vercel.app/terms): terms of use
+- [Source on GitHub](https://github.com/forbiddenlink/apoc-bnb): code and README
