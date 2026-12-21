@@ -12,6 +12,7 @@ interface ReviewsListProps {
   reviews: Review[];
   averageRating: number;
   totalReviews: number;
+  hostName?: string;
 }
 
 function RatingBreakdown({ reviews }: { reviews: Review[] }) {
@@ -53,7 +54,7 @@ function RatingBreakdown({ reviews }: { reviews: Review[] }) {
   );
 }
 
-export function ReviewsList({ reviews, averageRating, totalReviews }: ReviewsListProps) {
+export function ReviewsList({ reviews, averageRating, totalReviews, hostName }: ReviewsListProps) {
   const [showAll, setShowAll] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>("newest");
   const [sortDropdownOpen, setSortDropdownOpen] = useState(false);
@@ -171,7 +172,7 @@ export function ReviewsList({ reviews, averageRating, totalReviews }: ReviewsLis
       {/* Reviews Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {displayedReviews.map((review) => (
-          <ReviewCard key={review.id} review={review} />
+          <ReviewCard key={review.id} review={review} hostName={hostName} />
         ))}
       </div>
 

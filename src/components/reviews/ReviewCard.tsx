@@ -1,12 +1,14 @@
 import Image from "next/image";
 import { Review } from "@/types";
 import { Star, ShieldCheck } from "lucide-react";
+import { hostReply } from "@/lib/parody";
 
 interface ReviewCardProps {
   review: Review;
+  hostName?: string;
 }
 
-export function ReviewCard({ review }: ReviewCardProps) {
+export function ReviewCard({ review, hostName = "The host" }: ReviewCardProps) {
   const date = new Date(review.date).toLocaleDateString('en-US', {
     month: 'long',
     year: 'numeric'
@@ -58,6 +60,10 @@ export function ReviewCard({ review }: ReviewCardProps) {
       <p className="text-sm text-muted-foreground leading-relaxed">
         {review.comment}
       </p>
+      <div className="mt-3 border-l-2 border-[var(--oxide)] pl-3 text-sm">
+        <div className="folio-label mb-1">Response from {hostName}</div>
+        <p className="text-muted-foreground italic">{hostReply(review.id, review.rating)}</p>
+      </div>
     </div>
   );
 }

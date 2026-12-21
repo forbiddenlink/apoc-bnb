@@ -438,7 +438,7 @@ export function BunkerDetailsContent({ bunker, reviews }: BunkerDetailsContentPr
 
                         {/* Reviews */}
                         <ScrollReveal>
-                            <ReviewsList reviews={reviews} averageRating={bunker.rating} totalReviews={bunker.reviewCount} />
+                            <ReviewsList reviews={reviews} averageRating={bunker.rating} totalReviews={bunker.reviewCount} hostName={bunker.host.name} />
                         </ScrollReveal>
 
                         {/* Verified Incidents */}

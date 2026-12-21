@@ -10,6 +10,7 @@ import { Modal } from "@/components/ui/Modal";
 import { BookingConfirmation } from "@/components/booking/BookingConfirmation";
 import { RaidModal } from "@/components/booking/RaidModal";
 import { ESCORT_FEE, RaidError, type RaidReport } from "@/lib/raid";
+import { FINE_PRINT, WAIVED_FEES, disclosureFee } from "@/lib/parody";
 import { useBookBunker } from "@/lib/hooks/useBookBunker";
 import { useSoundEffects } from "@/lib/hooks/useSoundEffects";
 import { cn } from "@/lib/utils";
@@ -69,6 +70,8 @@ export function BookingWidget({
     const [showConfirmation, setShowConfirmation] = useState(false);
     const [confirmationNumber, setConfirmationNumber] = useState("");
     const [showBreakdown, setShowBreakdown] = useState(false);
+    const [breakdownLooks, setBreakdownLooks] = useState(0);
+    const [finePrintDepth, setFinePrintDepth] = useState(0);
     const [isHovered, setIsHovered] = useState(false);
     const [raid, setRaid] = useState<RaidReport | null>(null);
 
@@ -81,7 +84,11 @@ export function BookingWidget({
     const total = displayPrice * nights;
     const oxygenTax = currency === "CAPS" ? Math.floor(total * 0.15) : Number((total * 0.15).toFixed(4));
     const protectionFee = currency === "CAPS" ? Math.floor(total * 0.10) : Number((total * 0.10).toFixed(4));
-    const finalTotal = currency === "CAPS" ? total + oxygenTax + protectionFee : Number((total + oxygenTax + protectionFee).toFixed(4));
+    const readingFeeCaps = disclosureFee(breakdownLooks);
+    const readingFee = currency === "CAPS" ? readingFeeCaps : Number((readingFeeCaps / 10000).toFixed(4));
+    const finalTotal = currency === "CAPS"
+        ? total + oxygenTax + protectionFee + readingFee
+        : Number((total + oxygenTax + protectionFee + readingFee).toFixed(4));
 
     const escortFee = currency === "CAPS" ? ESCORT_FEE : Number((ESCORT_FEE / 10000).toFixed(4));
 
@@ -281,7 +288,10 @@ export function BookingWidget({
                 {/* Price Breakdown Toggle */}
                 <button
                     type="button"
-                    onClick={() => setShowBreakdown(!showBreakdown)}
+                    onClick={() => {
+                        if (!showBreakdown) setBreakdownLooks((n) => n + 1);
+                        setShowBreakdown(!showBreakdown);
+                    }}
                     className="w-full flex items-center justify-between py-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
                     <span className="folio-label font-bold">VIEW MISSION COSTS</span>
@@ -310,6 +320,24 @@ export function BookingWidget({
                                     <span className="text-muted-foreground">Protection Fee (10%)</span>
                                     <span className="font-mono">{currency === "CAPS" ? protectionFee : protectionFee.toFixed(4)} {currency}</span>
                                 </div>
+                                {WAIVED_FEES.map((fee) => (
+                                    <div key={fee.label} className="flex justify-between gap-3">
+                                        <span className="text-muted-foreground">
+                                            {fee.label}
+                                            <span className="block text-xs italic">{fee.note}</span>
+                                        </span>
+                                        <span className="font-mono shrink-0 line-through decoration-[var(--oxide)]">0 {currency}</span>
+                                    </div>
+                                ))}
+                                <div className="flex justify-between gap-3">
+                                    <span className="text-muted-foreground">
+                                        Fee for Reading the Fees
+                                        <span className="block text-xs italic">
+                                            {breakdownLooks <= 1 ? "First look is free. We are not monsters." : `Look #${breakdownLooks}. You keep coming back.`}
+                                        </span>
+                                    </span>
+                                    <span className="font-mono shrink-0">{currency === "CAPS" ? readingFee : readingFee.toFixed(4)} {currency}</span>
+                                </div>
                             </div>
                         </motion.div>
                     )}
@@ -321,6 +349,22 @@ export function BookingWidget({
                     <span className="text-2xl font-black text-primary text-glow font-mono">
                         <AnimatedPrice value={finalTotal} currency={currency} /> {currency}
                     </span>
+                </div>
+
+                <div className="mb-3 text-xs text-muted-foreground">
+                    <button
+                        type="button"
+                        className="underline decoration-dotted underline-offset-2 hover:text-foreground"
+                        aria-expanded={finePrintDepth > 0}
+                        onClick={() => setFinePrintDepth((d) => Math.min(d + 1, FINE_PRINT.length))}
+                    >
+                        No hidden fees*
+                    </button>
+                    {FINE_PRINT.slice(0, finePrintDepth).map((line, i) => (
+                        <p key={line} className="mt-1" style={{ fontSize: `${Math.max(0.75 - i * 0.06, 0.5)}rem` }}>
+                            {line}
+                        </p>
+                    ))}
                 </div>
 
                 <p className="text-sm text-muted-foreground mb-3" role="note">

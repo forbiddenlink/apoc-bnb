@@ -163,9 +163,9 @@ export default function NotFound() {
               transition={{ delay: 0.4, duration: 0.6 }}
               className="text-body text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-12"
             >
-              You&apos;ve wandered into uncharted wasteland. The coordinates you
-              followed lead to nothing but irradiated dust and the faint echo of
-              a Geiger counter that&apos;s seen better days.
+              This sector was not found. Neither was the last guy who looked for it.
+              The coordinates you followed lead to irradiated dust and a Geiger
+              counter that has seen better days.
             </motion.p>
 
             {/* Rotating theories panel */}

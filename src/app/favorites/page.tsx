@@ -97,8 +97,8 @@ export default function FavoritesPage() {
                                 Watchlist Empty
                             </h2>
                             <p className="mb-8 text-muted-foreground">
-                                Add bunkers to your watchlist for quick access.
-                                Click the heart icon on any bunker to mark it as a priority target.
+                                Nothing saved yet. Tap the heart on any bunker to add it to your Last Wishes.
+                                Next of kin will not be notified. We checked. They are busy.
                             </p>
                             <Link href="/search">
                                 <Button variant="default" size="lg" className="min-h-11 gap-2">
