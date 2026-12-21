@@ -23,7 +23,7 @@ interface AppState {
   unlockAchievement: (id: AchievementId) => boolean;
 }
 
-const defaultFilters: SearchFilters = {
+export const defaultFilters: SearchFilters = {
   location: '',
   minPrice: 0,
   maxPrice: 2500,

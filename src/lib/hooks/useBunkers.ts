@@ -13,6 +13,17 @@ export const bunkerKeys = {
   detail: (id: string) => [...bunkerKeys.details(), id] as const,
 };
 
+// Only API-supported filters go in the query key. The search page's server
+// render seeds the cache under this key, so both sides must build it here.
+export function toApiFilters(filters: Partial<SearchFilters>) {
+  return {
+    location: filters.location,
+    maxPrice: filters.maxPrice,
+    minRating: filters.minRating,
+    radFree: filters.radFree,
+  };
+}
+
 interface UseBunkersOptions {
   enabled?: boolean;
 }
@@ -21,13 +32,7 @@ export function useBunkers(
   filters: Partial<SearchFilters> = {},
   options: UseBunkersOptions = {}
 ) {
-  // Only include API-supported filters in the query key
-  const apiFilters = {
-    location: filters.location,
-    maxPrice: filters.maxPrice,
-    minRating: filters.minRating,
-    radFree: filters.radFree,
-  };
+  const apiFilters = toApiFilters(filters);
 
   const query = useQuery({
     queryKey: bunkerKeys.list(apiFilters),
