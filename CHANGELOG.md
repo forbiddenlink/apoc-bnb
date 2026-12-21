@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.0](https://github.com/forbiddenlink/apoc-bnb/compare/v1.4.0...v1.5.0) (2026-12-21)
+
+
+### Features
+
+* lean harder into the Airbnb parody ([#151](https://github.com/forbiddenlink/apoc-bnb/issues/151)) ([0feba0e](https://github.com/forbiddenlink/apoc-bnb/commit/0feba0e88703c56cd04651820a5ccc968f897ae7))
+* raids, achievements, and UX dead-end fixes ([#149](https://github.com/forbiddenlink/apoc-bnb/issues/149)) ([42a6dab](https://github.com/forbiddenlink/apoc-bnb/commit/42a6dabedc1f03517204886989a4706b2ec4aee4))
+
 ## [1.4.0](https://github.com/forbiddenlink/apoc-bnb/compare/v1.3.4...v1.4.0) (2026-12-16)
 
 
