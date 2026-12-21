@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { Confetti } from "@/components/ui/Confetti";
 import { ApocMascot } from "@/components/ui/ApocMascot";
+import { doorCode } from "@/lib/parody";
 
 interface BookingConfirmationProps {
   confirmationNumber: string;
@@ -72,6 +73,7 @@ export function BookingConfirmation({
 
   const survivalTips = useMemo(() => pickRandom(SURVIVAL_BRIEFING_POOL, 4), []);
   const militaryCode = useMemo(() => formatMilitaryCode(confirmationNumber), [confirmationNumber]);
+  const access = useMemo(() => doorCode(confirmationNumber), [confirmationNumber]);
 
   const copyConfirmation = () => {
     navigator.clipboard.writeText(militaryCode);
@@ -224,6 +226,19 @@ export function BookingConfirmation({
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Door access */}
+      <div className="border border-[var(--soot)] bg-background p-4">
+        <h3 className="font-bold text-sm uppercase text-muted-foreground tracking-widest mb-2">
+          DOOR ACCESS
+        </h3>
+        <p className="font-mono text-2xl tracking-[0.4em]" aria-label={`Door code ${access.digits.split("").join(" ")}`}>
+          {access.digits}
+        </p>
+        <p className="mt-1 text-sm text-foreground/80">
+          If the keypad is gone: {access.riddle}
+        </p>
       </div>
 
       {/* SURVIVAL BRIEFING - Random Tips */}

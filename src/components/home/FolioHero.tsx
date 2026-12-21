@@ -6,6 +6,7 @@ import { useState } from 'react'
 import { useBunkers } from '@/lib/hooks/useBunkers'
 import { useAppStore } from '@/lib/store'
 import { DosimeterPlate } from './DosimeterPlate'
+import { FalloutForecast } from './FalloutForecast'
 
 const RAD_OPTIONS = [0, 1, 2, 3, 5, 10]
 
@@ -31,6 +32,7 @@ export function FolioHero() {
   return (
     <section id="reserve" className="relative">
       <div className="mx-auto w-full max-w-[80rem] px-5 pb-12 pt-24 md:px-10 md:pt-24">
+        <FalloutForecast />
         <p className="folio-label mb-3 flex flex-wrap gap-x-4">
           <span className="placard-block">Sector intake</span>
           <span className="self-center">DEFCON 3: weekends filling up fast</span>

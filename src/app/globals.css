@@ -1087,3 +1087,27 @@ body {
     transition: none;
   }
 }
+
+/* Nuclear Winter: ash drifting down the page in December. */
+.ash-fall span {
+  position: absolute;
+  top: -1rem;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--ash);
+  opacity: 0.5;
+  animation: ash-drift linear infinite;
+}
+
+@keyframes ash-drift {
+  to {
+    transform: translate(2rem, 110vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ash-fall {
+    display: none;
+  }
+}
