@@ -11,23 +11,36 @@ const noopSubscribe = () => () => {}
 const today = (): string => new Date().toDateString()
 const serverToday = (): null => null
 
-/** Today's fallout forecast. Server render shows nothing, so the date matches the viewer's clock. */
+/** December is always Nuclear Winter, the longest copy, so it sizes the slot for every day. */
+const SIZER: Forecast = falloutForecast(new Date(2000, 11, 1))
+
+const moodLabel = (priceMood: number): string =>
+  priceMood > 0 ? `Rates +${priceMood}%` : priceMood < 0 ? `Rates ${priceMood}%` : 'Rates holding'
+
+const LINE_CLASS = 'folio-label flex flex-wrap items-center gap-x-3 gap-y-1 [grid-area:stack]'
+
+function ForecastLine({ forecast }: { forecast: Forecast }) {
+  return (
+    <>
+      <span className="placard-block">Fallout forecast</span>
+      <span className="font-bold">{forecast.label}</span>
+      <span>{forecast.advice}</span>
+      <span className="text-[var(--oxide)]">{moodLabel(forecast.priceMood)}</span>
+    </>
+  )
+}
+
+/**
+ * Today's fallout forecast. The date comes from the viewer's clock, so the server cannot render it.
+ * An invisible sizer holds the slot open on the server so the hero does not jump when it fills in.
+ */
 export function FalloutForecast() {
   const day = useSyncExternalStore(noopSubscribe, today, serverToday)
   const forecast: Forecast | null = day ? falloutForecast(new Date(day)) : null
 
-  if (!forecast) return null
-
-  const mood =
-    forecast.priceMood > 0
-      ? `Rates +${forecast.priceMood}%`
-      : forecast.priceMood < 0
-        ? `Rates ${forecast.priceMood}%`
-        : 'Rates holding'
-
   return (
     <>
-      {forecast.nuclearWinter && (
+      {forecast?.nuclearWinter && (
         <div
           aria-hidden="true"
           className="ash-fall pointer-events-none fixed inset-0 z-0 overflow-hidden"
@@ -44,12 +57,14 @@ export function FalloutForecast() {
           ))}
         </div>
       )}
-      <p className="folio-label mb-4 flex flex-wrap items-center gap-x-3 gap-y-1" role="status">
-        <span className="placard-block">Fallout forecast</span>
-        <span className="font-bold">{forecast.label}</span>
-        <span>{forecast.advice}</span>
-        <span className="text-[var(--oxide)]">{mood}</span>
-      </p>
+      <div className="mb-4 grid [grid-template-areas:'stack']">
+        <p aria-hidden="true" className={`${LINE_CLASS} invisible`}>
+          <ForecastLine forecast={SIZER} />
+        </p>
+        <p className={LINE_CLASS} role="status">
+          {forecast && <ForecastLine forecast={forecast} />}
+        </p>
+      </div>
     </>
   )
 }

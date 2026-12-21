@@ -69,11 +69,7 @@ export default function ProfilePage() {
         <FolioShell mainClassName="max-w-2xl">
             <div>
                 {/* Survivor ID Card */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="mb-8 relative"
-                >
+                <div className="enter-rise mb-8 relative">
                     <div className="folio-card relative overflow-hidden p-5 md:p-6">
                         {/* Card header */}
                         <div className="flex items-center justify-between mb-6">
@@ -113,7 +109,7 @@ export default function ProfilePage() {
                         </div>
 
                     </div>
-                </motion.div>
+                </div>
 
                 {/* Stats - Animated Counters */}
                 <motion.div

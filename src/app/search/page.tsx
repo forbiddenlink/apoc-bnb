@@ -114,6 +114,7 @@ function BunkerListItem({
                             alt={bunker.title}
                             fill
                             sizes="128px"
+                            priority={index === 0}
                             className="object-cover transition-transform duration-300 group-hover:scale-105"
                         />
                     </div>

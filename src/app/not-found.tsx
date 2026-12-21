@@ -115,12 +115,7 @@ export default function NotFound() {
             <div className="absolute inset-0 bg-gradient-to-b from-primary/20 to-transparent animate-scanline" />
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
-            className="relative max-w-3xl mx-auto"
-          >
+          <div className="enter-zoom relative max-w-3xl mx-auto">
             {/* Error code badge */}
             <div className="inline-flex items-center gap-2 rounded border border-accent/30 bg-accent/10 px-4 py-1.5 text-label text-accent mb-8 relative">
               <div className="absolute -left-1 top-1/2 -translate-y-1/2 w-2 h-2 bg-accent animate-pulse rounded-full" />
@@ -130,14 +125,9 @@ export default function NotFound() {
             </div>
 
             {/* Error code in monospace */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.3, duration: 0.5 }}
-              className="font-mono text-xs text-muted-foreground mb-6 tracking-[0.3em]"
-            >
+            <div className="enter-fade [animation-delay:300ms] font-mono text-xs text-muted-foreground mb-6 tracking-[0.3em]">
               {errorCode}
-            </motion.div>
+            </div>
 
             {/* 404 number with glitch */}
             <div className="mb-4">
@@ -148,14 +138,9 @@ export default function NotFound() {
             </div>
 
             {/* Main headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-              className="text-h1 md:text-display text-foreground uppercase tracking-tighter mb-6"
-            >
+            <h1 className="enter-rise [animation-delay:200ms] text-h1 md:text-display text-foreground uppercase tracking-tighter mb-6">
               SECTOR NOT FOUND
-            </motion.h1>
+            </h1>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -264,7 +249,7 @@ export default function NotFound() {
             >
               APOC-BNB NAVIGATION SYSTEM | STATUS: SIGNAL LOST | RETRY: MANUAL
             </motion.div>
-          </motion.div>
+          </div>
         </section>
       </main>
 

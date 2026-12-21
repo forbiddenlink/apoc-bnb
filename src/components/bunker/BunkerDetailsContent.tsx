@@ -11,7 +11,7 @@ import { HostQuirkBadge } from "@/components/ui/HostQuirkBadge";
 import { FavoriteButton } from "@/components/ui/FavoriteButton";
 import { CompareButton } from "@/components/ui/CompareButton";
 import { IncidentReport } from "@/components/bunker/IncidentReport";
-import { PageTransition, ScrollReveal } from "@/components/ui/PageTransition";
+import { ScrollReveal } from "@/components/ui/PageTransition";
 import {
     ShieldCheck, Wind, Radio, WifiOff, Star, MapPin, Users, AlertTriangle,
     Leaf, Sparkles, Monitor, Package, Crosshair, Satellite, Map, Mountain,
@@ -145,6 +145,12 @@ function WillItHold({ bunker }: { bunker: Bunker }) {
 export function BunkerDetailsContent({ bunker, reviews }: BunkerDetailsContentProps) {
     const isHighRad = bunker.features.radLevel > 3;
     const [activeImage, setActiveImage] = useState(0);
+    // The first photo is the LCP element: paint it immediately and only fade on browse.
+    const [hasBrowsed, setHasBrowsed] = useState(false);
+    const showImage = (index: number): void => {
+        setHasBrowsed(true);
+        setActiveImage(index);
+    };
 
     const iconMap: Record<string, React.ElementType> = {
         'wind': Wind, 'shield': ShieldCheck, 'radio': Radio, 'wifi-off': WifiOff,
@@ -161,7 +167,7 @@ export function BunkerDetailsContent({ bunker, reviews }: BunkerDetailsContentPr
 
     return (
         <FolioShell mainClassName="max-w-7xl">
-            <PageTransition>
+            <>
                 {/* Warning Banners */}
                 {!bunker.availability && (
                     <motion.div
@@ -192,7 +198,7 @@ export function BunkerDetailsContent({ bunker, reviews }: BunkerDetailsContentPr
                 )}
 
                 {/* Header */}
-                <ScrollReveal>
+                <div>
                     <div className="mb-8 border-b-2 border-[var(--soot)] pb-6">
                         <div className="flex justify-between items-start gap-3 mb-3">
                             <h1 className="folio-display text-[clamp(2.25rem,6vw,4rem)]">{bunker.title}</h1>
@@ -223,15 +229,15 @@ export function BunkerDetailsContent({ bunker, reviews }: BunkerDetailsContentPr
                             </span>
                         </div>
                     </div>
-                </ScrollReveal>
+                </div>
 
                 {/* Gallery */}
-                <ScrollReveal delay={0.1}>
+                <div>
                     <div className="mb-12">
                         <div className="relative h-[50vh] md:h-[60vh] overflow-hidden border border-[var(--soot)] mb-2 group/gallery">
                             <motion.div
                                 key={activeImage}
-                                initial={{ opacity: 0, scale: 1.05 }}
+                                initial={hasBrowsed ? { opacity: 0, scale: 1.05 } : false}
                                 animate={{ opacity: 1, scale: 1 }}
                                 transition={{ duration: 0.5 }}
                                 className="absolute inset-0"
@@ -251,7 +257,7 @@ export function BunkerDetailsContent({ bunker, reviews }: BunkerDetailsContentPr
                                     <button
                                         type="button"
                                         onClick={() =>
-                                            setActiveImage(
+                                            showImage(
                                                 (activeImage - 1 + bunker.images.length) % bunker.images.length
                                             )
                                         }
@@ -263,7 +269,7 @@ export function BunkerDetailsContent({ bunker, reviews }: BunkerDetailsContentPr
                                     <button
                                         type="button"
                                         onClick={() =>
-                                            setActiveImage((activeImage + 1) % bunker.images.length)
+                                            showImage((activeImage + 1) % bunker.images.length)
                                         }
                                         className="absolute right-3 top-1/2 -translate-y-1/2 z-20 h-11 w-11 flex items-center justify-center border border-[var(--soot)] bg-[var(--vellum)] text-[var(--soot)] hover:bg-[var(--geiger)] transition-colors"
                                         aria-label="Next photo"
@@ -287,7 +293,7 @@ export function BunkerDetailsContent({ bunker, reviews }: BunkerDetailsContentPr
                                 <button
                                     key={image}
                                     type="button"
-                                    onClick={() => setActiveImage(index)}
+                                    onClick={() => showImage(index)}
                                     className={cn(
                                         "relative flex-shrink-0 w-20 h-14 overflow-hidden border-2 transition-all",
                                         activeImage === index
@@ -302,7 +308,7 @@ export function BunkerDetailsContent({ bunker, reviews }: BunkerDetailsContentPr
                             ))}
                         </div>
                     </div>
-                </ScrollReveal>
+                </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
                     {/* Left Content */}
@@ -459,7 +465,7 @@ export function BunkerDetailsContent({ bunker, reviews }: BunkerDetailsContentPr
                         />
                     </div>
                 </div>
-            </PageTransition>
+            </>
         </FolioShell>
     );
 }

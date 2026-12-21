@@ -314,12 +314,7 @@ export default function FAQPage() {
             <div className="absolute inset-0 bg-gradient-to-b from-primary/20 to-transparent animate-scanline" />
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
-            className="relative"
-          >
+          <div className="enter-zoom relative">
             <div className="inline-flex items-center gap-2 rounded border border-secondary/30 bg-secondary/10 px-4 py-1.5 text-label text-secondary mb-6 relative">
               <div className="absolute -left-1 top-1/2 -translate-y-1/2 w-2 h-2 bg-secondary animate-pulse rounded-full" />
               <HelpCircle className="h-4 w-4" />
@@ -343,7 +338,7 @@ export default function FAQPage() {
               DOCUMENT ID: APOC-FAQ-001 | CLEARANCE: PUBLIC | REV. 14 | YEAR 3
               PE
             </div>
-          </motion.div>
+          </div>
         </section>
 
         {/* FAQ Sections */}

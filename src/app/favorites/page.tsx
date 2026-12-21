@@ -26,11 +26,7 @@ export default function FavoritesPage() {
         <FolioShell mainClassName="max-w-7xl">
             <div>
                 {/* Header - Watchlist // Priority Targets */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="mb-8 border-b-2 border-[var(--soot)] pb-6"
-                >
+                <div className="enter-rise mb-8 border-b-2 border-[var(--soot)] pb-6">
                     <div className="folio-label mb-3 flex items-center gap-2 text-muted-foreground">
                         <Target className="h-4 w-4" />
                         <span>WATCHLIST // PRIORITY TARGETS</span>
@@ -54,7 +50,7 @@ export default function FavoritesPage() {
                             </div>
                         )}
                     </div>
-                </motion.div>
+                </div>
 
                 {isLoading ? (
                     <BunkerListSkeleton count={favorites.length || 4} />
