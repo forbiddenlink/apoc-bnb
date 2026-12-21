@@ -349,7 +349,8 @@ export default function FAQPage() {
           >
             <motion.div
               variants={staggerContainer}
-              initial="initial"
+              // The first chapter is in the first viewport: render it visible so it paints before hydration.
+              initial={sectionIndex === 0 ? false : "initial"}
               whileInView="animate"
               viewport={{ once: true }}
               className="max-w-4xl mx-auto"

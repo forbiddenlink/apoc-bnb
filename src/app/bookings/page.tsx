@@ -230,11 +230,7 @@ export default function BookingsPage() {
                     </motion.div>
                 ) : (
                     <div className="text-center py-16 md:py-20">
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            className="folio-card relative mx-auto max-w-md p-8 md:p-12"
-                        >
+                        <div className="enter-zoom folio-card relative mx-auto max-w-md p-8 md:p-12">
                             <div className="mb-6">
                                 <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border-2 border-dashed border-[var(--soot)]">
                                     <FileText className="h-12 w-12" aria-hidden="true" />
@@ -254,7 +250,7 @@ export default function BookingsPage() {
                                     <span>Begin Mission</span>
                                 </Button>
                             </Link>
-                        </motion.div>
+                        </div>
                     </div>
                 )}
             </div>

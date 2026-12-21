@@ -112,12 +112,7 @@ export default function ProfilePage() {
                 </div>
 
                 {/* Stats - Animated Counters */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 }}
-                    className="grid grid-cols-3 gap-4 mb-8"
-                >
+                <div className="enter-rise [animation-delay:100ms] grid grid-cols-3 gap-4 mb-8">
                     <div className="folio-card p-4 text-center relative overflow-hidden">
                         <div className="text-3xl font-bold font-mono tabular-nums">
                             <AnimatedCounter value={bookings.length} />
@@ -134,23 +129,16 @@ export default function ProfilePage() {
                         <div className="text-3xl font-bold font-mono tabular-nums">100%</div>
                         <div className="folio-label text-muted-foreground">Survival</div>
                     </div>
-                </motion.div>
+                </div>
 
                 {/* Menu Items - Navigation Grid */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2 }}
-                    className="space-y-2 mb-8"
-                >
+                <div className="enter-rise [animation-delay:200ms] space-y-2 mb-8">
                     <div className="folio-label text-muted-foreground mb-3 px-1 border-b border-[var(--soot)] pb-2">QUICK ACCESS</div>
                     {menuItems.map((item, index) => (
                         <Link key={item.label} href={item.href}>
-                            <motion.div
-                                initial={{ opacity: 0, x: -10 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ delay: 0.2 + index * 0.05 }}
-                                className="folio-row flex min-h-14 items-center justify-between border-t border-[var(--soot)] p-4 transition-colors hover:bg-[var(--bone)] group relative overflow-hidden"
+                            <div
+                                style={{ animationDelay: `${200 + index * 50}ms` }}
+                                className="enter-fade folio-row flex min-h-14 items-center justify-between border-t border-[var(--soot)] p-4 transition-colors hover:bg-[var(--bone)] group relative overflow-hidden"
                             >
                                 <div className="flex items-center gap-4 relative z-10">
                                     <div className="border border-[var(--soot)] bg-[var(--vellum)] p-2">
@@ -166,10 +154,10 @@ export default function ProfilePage() {
                                     )}
                                     <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
                                 </div>
-                            </motion.div>
+                            </div>
                         </Link>
                     ))}
-                </motion.div>
+                </div>
 
                 {/* Achievement Badges */}
                 <motion.div
