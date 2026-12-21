@@ -35,7 +35,7 @@ const staggerContainer = {
 function ClassifiedStamp({ text = "DECLASSIFIED" }: { text?: string }) {
   return (
     <div className="absolute -right-2 -top-2 md:right-4 md:top-4 rotate-12 pointer-events-none">
-      <div className="border-2 border-accent/60 text-accent/60 px-3 py-1 text-xs md:text-sm font-black tracking-widest uppercase">
+      <div className="border-2 border-accent/60 text-accent px-3 py-1 text-xs md:text-sm font-black tracking-widest uppercase">
         {text}
       </div>
     </div>
@@ -314,12 +314,7 @@ export default function FAQPage() {
             <div className="absolute inset-0 bg-gradient-to-b from-primary/20 to-transparent animate-scanline" />
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
-            className="relative"
-          >
+          <div className="enter-zoom relative">
             <div className="inline-flex items-center gap-2 rounded border border-secondary/30 bg-secondary/10 px-4 py-1.5 text-label text-secondary mb-6 relative">
               <div className="absolute -left-1 top-1/2 -translate-y-1/2 w-2 h-2 bg-secondary animate-pulse rounded-full" />
               <HelpCircle className="h-4 w-4" />
@@ -327,7 +322,7 @@ export default function FAQPage() {
               <div className="absolute -right-1 top-1/2 -translate-y-1/2 w-2 h-2 bg-secondary animate-pulse rounded-full" />
             </div>
 
-            <h1 className="text-h1 md:text-display text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-500 uppercase tracking-tighter mb-6">
+            <h1 className="text-h1 md:text-display text-foreground uppercase tracking-tighter mb-6">
               Frequently Asked{" "}
               <span className="text-primary text-glow">Questions</span>
             </h1>
@@ -343,7 +338,7 @@ export default function FAQPage() {
               DOCUMENT ID: APOC-FAQ-001 | CLEARANCE: PUBLIC | REV. 14 | YEAR 3
               PE
             </div>
-          </motion.div>
+          </div>
         </section>
 
         {/* FAQ Sections */}
@@ -354,7 +349,8 @@ export default function FAQPage() {
           >
             <motion.div
               variants={staggerContainer}
-              initial="initial"
+              // The first chapter is in the first viewport: render it visible so it paints before hydration.
+              initial={sectionIndex === 0 ? false : "initial"}
               whileInView="animate"
               viewport={{ once: true }}
               className="max-w-4xl mx-auto"

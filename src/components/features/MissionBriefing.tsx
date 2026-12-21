@@ -8,7 +8,7 @@ const protocols = [
   {
     code: "01",
     title: "Scout a Haven",
-    body: "Filter by rad level, blast-door rating, and whether the host still answers radio. Map pins mark verified shelters — not vacation condos.",
+    body: "Filter by rad level, blast-door rating, and whether the host still answers radio. Map pins mark verified shelters, not vacation condos.",
     icon: Crosshair,
     stamp: "RECON",
   },
@@ -45,7 +45,7 @@ export function MissionBriefing() {
           <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
             APOC-BNB is a parody rental board for bunkers, vaults, missile silos, and other
             fortified weirdness. Browse listings, book with caps, and pretend the fallout is
-            someone else&apos;s problem — for one night at a time.
+            someone else&apos;s problem, one night at a time.
           </p>
         </div>
 

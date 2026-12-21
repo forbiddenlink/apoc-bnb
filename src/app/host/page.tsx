@@ -75,11 +75,7 @@ export default function HostPage() {
                         <div className="absolute inset-0 bg-gradient-to-b from-primary/20 to-transparent animate-scanline" />
                     </div>
 
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="relative z-10"
-                    >
+                    <div className="enter-rise relative z-10">
                         {/* Mission header */}
                         <div className="inline-flex items-center gap-2 rounded border border-accent/30 bg-accent/10 px-4 py-1.5 text-label text-accent mb-6 relative">
                             <div className="absolute -left-1 top-1/2 -translate-y-1/2 w-2 h-2 bg-accent animate-pulse rounded-full" />
@@ -127,7 +123,7 @@ export default function HostPage() {
                             <div>AVG EARNINGS: <span className="text-secondary">2,500 CAPS/mo</span></div>
                             <div>SUCCESS RATE: <span className="text-primary">98.7%</span></div>
                         </div>
-                    </motion.div>
+                    </div>
                 </section>
 
                 {/* Benefits Section - Mission Advantages */}

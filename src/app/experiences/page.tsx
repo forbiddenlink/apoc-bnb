@@ -25,11 +25,7 @@ export default function ExperiencesPage() {
             <Navbar />
 
             <main className="pt-24 pb-20 md:pb-20 pb-mobile-nav container mx-auto px-4 max-w-7xl">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="text-center mb-12 md:mb-16"
-                >
+                <div className="enter-rise text-center mb-12 md:mb-16">
                     <div className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-medium text-accent mb-6">
                         <Radiation className="h-4 w-4 animate-pulse" />
                         <span className="uppercase tracking-widest text-xs">High Risk, High Reward</span>
@@ -41,16 +37,14 @@ export default function ExperiencesPage() {
                         Join elite scavenging teams led by 5-star Warlords.
                         Keep what you kill. (10% tithe to the platform).
                     </p>
-                </motion.div>
+                </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {mockRaids.map((raid, index) => (
-                        <motion.div 
+                        <div
                             key={raid.id}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: index * 0.1 }}
-                            className="group relative bg-card border border-border rounded-xl overflow-hidden hover:border-primary/50 transition-all duration-300 hover:-translate-y-2"
+                            style={{ animationDelay: `${index * 100}ms` }}
+                            className="enter-rise group relative bg-card border border-border rounded-xl overflow-hidden hover:border-primary/50 transition-all duration-300 hover:-translate-y-2"
                         >
                             <div className="aspect-video relative overflow-hidden">
                                 <Image
@@ -58,6 +52,7 @@ export default function ExperiencesPage() {
                                     alt={raid.title}
                                     fill
                                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                                    priority={index === 0}
                                     className="object-cover transition-transform duration-500 group-hover:scale-110"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
@@ -93,7 +88,7 @@ export default function ExperiencesPage() {
                                                 parseInt(raid.successRate) >= 80 ? 'text-green-500' :
                                                 parseInt(raid.successRate) >= 60 ? 'text-accent' :
                                                 parseInt(raid.successRate) >= 40 ? 'text-orange-500' :
-                                                'text-destructive'
+                                                'text-red-400'
                                             }`}>
                                                 {raid.successRate}
                                             </span>
@@ -112,7 +107,7 @@ export default function ExperiencesPage() {
                                             />
                                         </div>
                                         {parseInt(raid.successRate) < 50 && (
-                                            <div className="flex items-center gap-1 mt-1 text-xs text-destructive">
+                                            <div className="flex items-center gap-1 mt-1 text-xs text-red-400">
                                                 <AlertTriangle className="h-3 w-3" />
                                                 <span className="uppercase font-bold tracking-wide">High casualty risk</span>
                                             </div>
@@ -156,7 +151,7 @@ export default function ExperiencesPage() {
                                     <Crosshair className="h-4 w-4" /> JOIN SQUAD
                                 </Button>
                             </div>
-                        </motion.div>
+                        </div>
                     ))}
                 </div>
 

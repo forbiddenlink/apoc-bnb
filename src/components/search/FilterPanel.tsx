@@ -73,6 +73,7 @@ export function FilterPanel() {
           size="sm"
           className="min-h-11 gap-2 relative group border-[var(--soot)] hover:bg-[var(--bone)] transition-colors"
           onClick={handleOpen}
+          aria-label={activeFiltersCount > 0 ? `Filters, ${activeFiltersCount} active` : "Filters"}
         >
           <SlidersHorizontal className="h-3 w-3 group-hover:text-primary transition-colors" />
           <span className="hidden sm:inline">Filters</span>
@@ -94,6 +95,8 @@ export function FilterPanel() {
               : "hover:bg-[var(--bone)]"
           }`}
           onClick={() => updateSearchFilters({ radFree: !searchFilters.radFree })}
+          aria-label="Rad-Free only"
+          aria-pressed={searchFilters.radFree}
         >
           <ShieldCheck className="h-3 w-3 sm:mr-1" />
           <span className="hidden sm:inline">Rad-Free</span>
@@ -105,6 +108,7 @@ export function FilterPanel() {
             size="sm"
             className="min-h-11 text-accent hover:text-accent hover:bg-[var(--bone)] transition-colors"
             onClick={handleReset}
+            aria-label="Clear filters"
           >
             <X className="h-3 w-3 sm:mr-1" />
             <span className="hidden sm:inline">Clear</span>
@@ -132,7 +136,7 @@ export function FilterPanel() {
                   placeholder="MIN"
                 />
               </div>
-              <span className="text-primary font-mono">—</span>
+              <span className="text-primary font-mono" aria-hidden="true">to</span>
               <div className="flex-1 relative">
                 <input
                   type="number"

@@ -39,7 +39,7 @@ const staggerContainer = {
 function ClassifiedStamp({ text = "LEGALLY BINDING" }: { text?: string }) {
   return (
     <div className="absolute -right-2 -top-2 md:right-4 md:top-4 rotate-12 pointer-events-none">
-      <div className="border-2 border-accent/60 text-accent/60 px-3 py-1 text-xs md:text-sm font-black tracking-widest uppercase">
+      <div className="border-2 border-accent/60 text-accent px-3 py-1 text-xs md:text-sm font-black tracking-widest uppercase">
         {text}
       </div>
     </div>
@@ -102,12 +102,7 @@ export default function TermsPage() {
             <div className="absolute inset-0 bg-gradient-to-b from-primary/20 to-transparent animate-scanline" />
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
-            className="relative"
-          >
+          <div className="enter-zoom relative">
             <div className="inline-flex items-center gap-2 rounded border border-secondary/30 bg-secondary/10 px-4 py-1.5 text-label text-secondary mb-6 relative">
               <div className="absolute -left-1 top-1/2 -translate-y-1/2 w-2 h-2 bg-secondary animate-pulse rounded-full" />
               <ScrollText className="h-4 w-4" />
@@ -115,7 +110,7 @@ export default function TermsPage() {
               <div className="absolute -right-1 top-1/2 -translate-y-1/2 w-2 h-2 bg-secondary animate-pulse rounded-full" />
             </div>
 
-            <h1 className="text-h1 md:text-display text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-500 uppercase tracking-tighter mb-6">
+            <h1 className="text-h1 md:text-display text-foreground uppercase tracking-tighter mb-6">
               Terms of Survival
             </h1>
 
@@ -128,24 +123,17 @@ export default function TermsPage() {
             <div className="mt-8 text-mono text-xs text-muted-foreground">
               DOCUMENT ID: APOC-LEGAL-001 | CLEARANCE: PUBLIC | LAST REVISED: YEAR 3 PE
             </div>
-          </motion.div>
+          </div>
         </section>
 
-        {/* Section 1: Acceptance of Terms */}
+        {/* Section 1: Acceptance of Terms. In the first viewport, so it animates in CSS and paints before hydration. */}
         <section className="container mx-auto px-4 py-8">
-          <motion.div
-            variants={staggerContainer}
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true }}
-            className="max-w-4xl mx-auto"
-          >
-            <SectionHeader icon={BookOpen} number="01" title="Acceptance of Terms" color="primary" />
+          <div className="max-w-4xl mx-auto">
+            <div className="enter-rise">
+              <SectionHeader icon={BookOpen} number="01" title="Acceptance of Terms" color="primary" />
+            </div>
 
-            <motion.div
-              variants={fadeInUp}
-              className="bg-card border border-border rounded-xl p-8 space-y-4 relative overflow-hidden"
-            >
+            <div className="enter-rise [animation-delay:100ms] bg-card border border-border rounded-xl p-8 space-y-4 relative overflow-hidden">
               <DocumentCorners />
               <ClassifiedStamp text="BINDING" />
 
@@ -170,8 +158,8 @@ export default function TermsPage() {
                   is not a defense. Neither is &quot;I thought it was a joke.&quot; It is not a joke. Mostly.
                 </p>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </section>
 
         {/* Section 2: Definitions */}

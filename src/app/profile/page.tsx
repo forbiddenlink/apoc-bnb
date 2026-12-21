@@ -9,7 +9,14 @@ import { User, Shield, Heart, Calendar, Settings, LogOut, ChevronRight, Radiatio
 import { ACHIEVEMENTS, type AchievementId } from "@/lib/achievements";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
+
+// Random per visit, but only on the client: rendering it on the server
+// would never match the client's value and React throws a hydration error.
+let survivorIdCache: string | null = null;
+const getSurvivorId = (): string =>
+    (survivorIdCache ??= `SRV-${Math.random().toString(36).substring(2, 8).toUpperCase()}`);
+const noopSubscribe = (): (() => void) => () => {};
 
 const ACHIEVEMENT_ICONS: Record<AchievementId, LucideIcon> = {
     booked: Shield,
@@ -49,7 +56,7 @@ export default function ProfilePage() {
     useEffect(() => { document.title = "Survivor Profile | APOC-BNB"; }, []);
 
     const { favorites, bookings, achievements: unlockedIds } = useAppStore();
-    const [survivorId] = useState(() => `SRV-${Math.random().toString(36).substring(2, 8).toUpperCase()}`);
+    const survivorId = useSyncExternalStore(noopSubscribe, getSurvivorId, () => "SRV-······");
 
     const menuItems = [
         { label: "My Favorites", icon: Heart, href: "/favorites", count: favorites.length, color: "text-accent" },
@@ -62,11 +69,7 @@ export default function ProfilePage() {
         <FolioShell mainClassName="max-w-2xl">
             <div>
                 {/* Survivor ID Card */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="mb-8 relative"
-                >
+                <div className="enter-rise mb-8 relative">
                     <div className="folio-card relative overflow-hidden p-5 md:p-6">
                         {/* Card header */}
                         <div className="flex items-center justify-between mb-6">
@@ -106,15 +109,10 @@ export default function ProfilePage() {
                         </div>
 
                     </div>
-                </motion.div>
+                </div>
 
                 {/* Stats - Animated Counters */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 }}
-                    className="grid grid-cols-3 gap-4 mb-8"
-                >
+                <div className="enter-rise [animation-delay:100ms] grid grid-cols-3 gap-4 mb-8">
                     <div className="folio-card p-4 text-center relative overflow-hidden">
                         <div className="text-3xl font-bold font-mono tabular-nums">
                             <AnimatedCounter value={bookings.length} />
@@ -131,23 +129,16 @@ export default function ProfilePage() {
                         <div className="text-3xl font-bold font-mono tabular-nums">100%</div>
                         <div className="folio-label text-muted-foreground">Survival</div>
                     </div>
-                </motion.div>
+                </div>
 
                 {/* Menu Items - Navigation Grid */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2 }}
-                    className="space-y-2 mb-8"
-                >
+                <div className="enter-rise [animation-delay:200ms] space-y-2 mb-8">
                     <div className="folio-label text-muted-foreground mb-3 px-1 border-b border-[var(--soot)] pb-2">QUICK ACCESS</div>
                     {menuItems.map((item, index) => (
                         <Link key={item.label} href={item.href}>
-                            <motion.div
-                                initial={{ opacity: 0, x: -10 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ delay: 0.2 + index * 0.05 }}
-                                className="folio-row flex min-h-14 items-center justify-between border-t border-[var(--soot)] p-4 transition-colors hover:bg-[var(--bone)] group relative overflow-hidden"
+                            <div
+                                style={{ animationDelay: `${200 + index * 50}ms` }}
+                                className="enter-fade folio-row flex min-h-14 items-center justify-between border-t border-[var(--soot)] p-4 transition-colors hover:bg-[var(--bone)] group relative overflow-hidden"
                             >
                                 <div className="flex items-center gap-4 relative z-10">
                                     <div className="border border-[var(--soot)] bg-[var(--vellum)] p-2">
@@ -163,10 +154,10 @@ export default function ProfilePage() {
                                     )}
                                     <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
                                 </div>
-                            </motion.div>
+                            </div>
                         </Link>
                     ))}
-                </motion.div>
+                </div>
 
                 {/* Achievement Badges */}
                 <motion.div

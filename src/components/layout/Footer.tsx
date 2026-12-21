@@ -100,25 +100,6 @@ function FooterLink({
     href: string;
     label: string;
 }) {
-    if (href === "#") {
-        return (
-            <button
-                onClick={() =>
-                    toast.info(`${label} coming soon.`, {
-                        description:
-                            "Satellite uplink required. Check back after next supply drop.",
-                    })
-                }
-                className="inline-block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors text-left group"
-            >
-                <span className="relative">
-                    {label}
-                    <span className="absolute bottom-0 left-0 w-0 h-px bg-primary group-hover:w-full transition-all duration-300" />
-                </span>
-            </button>
-        );
-    }
-
     return (
         <Link
             href={href}

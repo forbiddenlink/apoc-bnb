@@ -172,7 +172,7 @@ export function TerminalHacking() {
 
   if (!bootComplete) {
     return (
-      <div className="min-h-screen bg-black font-mono text-green-500 p-8 flex items-center justify-center">
+      <main id="main-content" className="min-h-screen bg-black font-mono text-green-500 p-8 flex items-center justify-center">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -184,12 +184,12 @@ export function TerminalHacking() {
             <div className="inline-block animate-pulse">█</div>
           </div>
         </motion.div>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="min-h-screen bg-black font-mono text-green-500 p-4 md:p-8 relative overflow-hidden">
+    <main id="main-content" className="min-h-screen bg-black font-mono text-green-500 p-4 md:p-8 relative overflow-hidden">
       {/* CRT Scanlines */}
       <div className="fixed inset-0 pointer-events-none bg-gradient-to-b from-transparent via-green-500/5 to-transparent bg-[length:100%_4px] opacity-30" />
       
@@ -347,10 +347,10 @@ export function TerminalHacking() {
         )}
 
         {/* Footer */}
-        <div className="mt-12 text-xs opacity-50 text-center">
+        <div className="mt-12 text-xs text-green-500/80 text-center">
           APOC-BNB TERMINAL ACCESS v2.1.7 | RobCo Industries (C) 2077
         </div>
       </div>
-    </div>
+    </main>
   );
 }

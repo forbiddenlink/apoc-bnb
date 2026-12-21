@@ -160,7 +160,7 @@ export function SystemStatus() {
             <span>RADIATION</span>
           </div>
           <span className={`${radiationPercent > 60 ? "text-red-400" : radiationPercent > 30 ? "text-yellow-400" : "text-green-400"}`}>
-            {radiationPercent}% — {getRadiationLabel(radiationPercent)}
+            {radiationPercent}% · {getRadiationLabel(radiationPercent)}
           </span>
         </div>
         <div className="h-2 bg-neutral-800 rounded-full overflow-hidden">
@@ -222,7 +222,7 @@ export function SystemStatus() {
             {status.waterDays}
           </motion.span>
           <span className={`text-[10px] ${getWaterColor(status.waterDays)}`}>
-            days — {getWaterLabel(status.waterDays)}
+            days · {getWaterLabel(status.waterDays)}
           </span>
         </div>
       </div>

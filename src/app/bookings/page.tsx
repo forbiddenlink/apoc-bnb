@@ -179,11 +179,7 @@ export default function BookingsPage() {
         <FolioShell mainClassName="max-w-4xl">
             <div>
                 {/* Header - Mission Log */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="mb-8 border-b-2 border-[var(--soot)] pb-6"
-                >
+                <div className="enter-rise mb-8 border-b-2 border-[var(--soot)] pb-6">
                     <div className="folio-label mb-3 flex items-center gap-2 text-muted-foreground">
                         <FileText className="h-4 w-4" />
                         <span>MISSION LOG</span>
@@ -197,7 +193,7 @@ export default function BookingsPage() {
                             ? <><span className="font-bold text-foreground">{counts.confirmed}</span> confirmed mission{counts.confirmed === 1 ? '' : 's'} logged</>
                             : 'No missions logged yet'}
                     </p>
-                </motion.div>
+                </div>
 
                 {/* Status Tabs */}
                 {bookings.length > 0 && (
@@ -234,11 +230,7 @@ export default function BookingsPage() {
                     </motion.div>
                 ) : (
                     <div className="text-center py-16 md:py-20">
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            className="folio-card relative mx-auto max-w-md p-8 md:p-12"
-                        >
+                        <div className="enter-zoom folio-card relative mx-auto max-w-md p-8 md:p-12">
                             <div className="mb-6">
                                 <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border-2 border-dashed border-[var(--soot)]">
                                     <FileText className="h-12 w-12" aria-hidden="true" />
@@ -258,7 +250,7 @@ export default function BookingsPage() {
                                     <span>Begin Mission</span>
                                 </Button>
                             </Link>
-                        </motion.div>
+                        </div>
                     </div>
                 )}
             </div>

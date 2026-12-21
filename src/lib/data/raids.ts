@@ -96,7 +96,7 @@ export const mockRaids: RaidParty[] = [
     location: "7km from Safe Zone Beta",
     duration: "4-8 hours (nobody knows the way out)",
     maxParticipants: 8,
-    description: "The layout was already a nightmare with the lights on. Without power, it's a genuine labyrinth. We've picked up radio signals from a group that went in two years ago — they say they're fine, they've built a life in the bedroom section, please send meatballs. Speaking of which, the frozen meatballs are the real prize here. Navigator Nils claims he's memorized the arrows on the floor, but last time he led us in a circle past the KALLAX shelf four times.",
+    description: "The layout was already a nightmare with the lights on. Without power, it's a genuine labyrinth. We've picked up radio signals from a group that went in two years ago. They say they're fine, they've built a life in the bedroom section, please send meatballs. Speaking of which, the frozen meatballs are the real prize here. Navigator Nils claims he's memorized the arrows on the floor, but last time he led us in a circle past the KALLAX shelf four times.",
     successRate: "60%",
   },
   {
@@ -110,7 +110,7 @@ export const mockRaids: RaidParty[] = [
     location: "10km into Yellow Zone",
     duration: "5-7 hours",
     maxParticipants: 6,
-    description: "The backup generators are still running, which would be comforting if we knew why. Some floors have lights that flicker on when you walk past — motion sensors or something worse, nobody's checked. The pharmacy is on the 7th floor, elevator's dead, and the stairwell is 'contested' by something that growls. Nurse Nightshade worked here pre-Event and has the floor plans, which she's laminated. Twice.",
+    description: "The backup generators are still running, which would be comforting if we knew why. Some floors have lights that flicker on when you walk past. Motion sensors or something worse, nobody's checked. The pharmacy is on the 7th floor, elevator's dead, and the stairwell is 'contested' by something that growls. Nurse Nightshade worked here pre-Event and has the floor plans, which she's laminated. Twice.",
     successRate: "50%",
   },
   {
@@ -124,7 +124,7 @@ export const mockRaids: RaidParty[] = [
     location: "6km from Safe Zone Delta",
     duration: "All day",
     maxParticipants: 4,
-    description: "Nobody's done a full inventory of what survived in the zoo, and honestly, nobody wants to. The reptile house is thriving — turns out reptiles don't care about apocalypses. The penguin enclosure is mysteriously well-maintained, which raises questions no one is brave enough to answer. The big cat section is a hard no. Ranger Rick insists we can 'negotiate' with whatever's in the aviary. Last volunteer came back missing a boot.",
+    description: "Nobody's done a full inventory of what survived in the zoo, and honestly, nobody wants to. The reptile house is thriving. Turns out reptiles don't care about apocalypses. The penguin enclosure is mysteriously well-maintained, which raises questions no one is brave enough to answer. The big cat section is a hard no. Ranger Rick insists we can 'negotiate' with whatever's in the aviary. Last volunteer came back missing a boot.",
     successRate: "35%",
   },
   {
@@ -138,7 +138,7 @@ export const mockRaids: RaidParty[] = [
     location: "4km from Safe Zone Alpha",
     duration: "3-4 hours",
     maxParticipants: 6,
-    description: "The data center is still climate-controlled because the servers generate enough heat to keep the whole building warm. Cozy, if you ignore the constant humming. The real treasure is the copper wiring — worth more than gold these days. Server Sarah insists on checking every hard drive for 'historically significant data.' Last run she found someone's 2019 tax returns and cried for twenty minutes. We don't rush her.",
+    description: "The data center is still climate-controlled because the servers generate enough heat to keep the whole building warm. Cozy, if you ignore the constant humming. The real treasure is the copper wiring, worth more than gold these days. Server Sarah insists on checking every hard drive for 'historically significant data.' Last run she found someone's 2019 tax returns and cried for twenty minutes. We don't rush her.",
     successRate: "85%",
   },
   {
@@ -152,7 +152,7 @@ export const mockRaids: RaidParty[] = [
     location: "2km from Safe Zone Charlie",
     duration: "1-2 hours",
     maxParticipants: 10,
-    description: "The safest raid on the board because absolutely nobody else wants wedding decorations. Planner Patty insists everything be 'tastefully salvaged' and will lecture you if you fold a tablecloth wrong. The DJ booth still has a playlist queued up — someone always hits play, someone always gets emotional about 'how things used to be,' and then we all stand there holding centerpieces in silence for a bit.",
+    description: "The safest raid on the board because absolutely nobody else wants wedding decorations. Planner Patty insists everything be 'tastefully salvaged' and will lecture you if you fold a tablecloth wrong. The DJ booth still has a playlist queued up. Someone always hits play, someone always gets emotional about 'how things used to be,' and then we all stand there holding centerpieces in silence for a bit.",
     successRate: "98%",
   },
 ];

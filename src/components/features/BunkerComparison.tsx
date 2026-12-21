@@ -78,7 +78,8 @@ export function BunkerComparison() {
         getSurvivalScore(bunker) > getSurvivalScore(arr[best]) ? index : best, 0)
     : -1;
 
-  if (isLoading) {
+  // An empty queue needs no bunker data, so it renders without waiting for the fetch.
+  if (bunkerIds.length > 0 && isLoading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="text-center space-y-4">
@@ -89,7 +90,7 @@ export function BunkerComparison() {
     );
   }
 
-  if (isError) {
+  if (bunkerIds.length > 0 && isError) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <SignalLost onRetry={() => refetch()} />
@@ -100,11 +101,7 @@ export function BunkerComparison() {
   if (comparedBunkers.length === 0) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="text-center space-y-4 max-w-md bg-card border border-border rounded-xl p-8 relative overflow-hidden"
-        >
+        <div className="enter-zoom text-center space-y-4 max-w-md bg-card border border-border rounded-xl p-8 relative overflow-hidden">
           {/* HUD corners */}
           <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-secondary/30" />
           <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-secondary/30" />
@@ -126,7 +123,7 @@ export function BunkerComparison() {
             <Target className="h-4 w-4" />
             Acquire Targets
           </Link>
-        </motion.div>
+        </div>
       </div>
     );
   }

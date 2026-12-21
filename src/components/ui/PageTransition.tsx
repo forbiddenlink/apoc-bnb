@@ -25,35 +25,6 @@ function usePrefersReducedMotion(): boolean {
     return prefersReducedMotion;
 }
 
-const pageVariants: Variants = {
-    initial: {
-        opacity: 0,
-        y: 20,
-    },
-    enter: {
-        opacity: 1,
-        y: 0,
-        transition: {
-            duration: 0.4,
-            ease: easeOutExpo,
-            when: "beforeChildren",
-            staggerChildren: 0.1,
-        },
-    },
-    exit: {
-        opacity: 0,
-        transition: {
-            duration: 0.2,
-        },
-    },
-};
-
-const reducedMotionPageVariants: Variants = {
-    initial: { opacity: 1, y: 0 },
-    enter: { opacity: 1, y: 0, transition: { duration: 0 } },
-    exit: { opacity: 1, transition: { duration: 0 } },
-};
-
 const childVariants: Variants = {
     initial: {
         opacity: 0,
@@ -73,22 +44,6 @@ const reducedMotionChildVariants: Variants = {
     initial: { opacity: 1, y: 0 },
     enter: { opacity: 1, y: 0, transition: { duration: 0 } },
 };
-
-export function PageTransition({ children, className }: PageTransitionProps) {
-    const prefersReducedMotion = usePrefersReducedMotion();
-
-    return (
-        <motion.div
-            initial="initial"
-            animate="enter"
-            exit="exit"
-            variants={prefersReducedMotion ? reducedMotionPageVariants : pageVariants}
-            className={className}
-        >
-            {children}
-        </motion.div>
-    );
-}
 
 export function StaggerChild({ children, className }: PageTransitionProps) {
     const prefersReducedMotion = usePrefersReducedMotion();
