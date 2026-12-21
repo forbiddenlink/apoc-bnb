@@ -1,3 +1,4 @@
+import { GuestStories } from '@/components/features/GuestStories'
 import { ConciergeNote } from '@/components/home/ConciergeNote'
 import { FolioFooter } from '@/components/home/FolioFooter'
 import { FolioHero } from '@/components/home/FolioHero'
@@ -20,6 +21,7 @@ export default function Home() {
           <FolioHero />
           <Register />
           <HouseRules />
+          <GuestStories />
           <StaffPlates />
           <Slips />
           <ConciergeNote />

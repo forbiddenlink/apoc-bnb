@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { SearchFilters, Booking } from '@/types';
+import type { AchievementId } from '@/lib/achievements';
 
 interface AppState {
   favorites: string[];
@@ -15,6 +16,11 @@ interface AppState {
   addBooking: (booking: Booking) => void;
   removeBooking: (bookingId: string) => void;
   updateBookingStatus: (bookingId: string, status: Booking['status']) => void;
+  lastIncidentAt: string | null;
+  reportIncident: () => void;
+  achievements: AchievementId[];
+  /** Returns true only the first time an achievement is unlocked. */
+  unlockAchievement: (id: AchievementId) => boolean;
 }
 
 const defaultFilters: SearchFilters = {
@@ -26,6 +32,7 @@ const defaultFilters: SearchFilters = {
   guests: 2,
   amenities: [],
   maxRadLevel: 10,
+  hostQuirks: [],
 };
 
 export const useAppStore = create<AppState>()(
@@ -82,12 +89,26 @@ export const useAppStore = create<AppState>()(
             b.id === bookingId ? { ...b, status } : b
           ),
         })),
+
+      lastIncidentAt: null,
+      reportIncident: () => set({ lastIncidentAt: new Date().toISOString() }),
+
+      achievements: [],
+      unlockAchievement: (id: AchievementId) => {
+        if (get().achievements.includes(id)) return false;
+        set((state) => ({ achievements: [...state.achievements, id] }));
+        return true;
+      },
     }),
     {
       name: 'apoc-bnb-storage',
       partialize: (state) => ({
         favorites: state.favorites,
-        bookings: state.bookings,
+        // Optimistic "pending" rows only live for the request; never persist them,
+        // or a reload mid-request leaves a booking stuck on PENDING forever.
+        bookings: state.bookings.filter((b) => b.status !== 'pending'),
+        lastIncidentAt: state.lastIncidentAt,
+        achievements: state.achievements,
       }),
     }
   )

@@ -1,25 +1,26 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Star, ChevronLeft, ChevronRight, Skull } from "lucide-react";
 import { guestStories } from "@/lib/data/guest-stories";
 
 export function GuestStories() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   const currentStory = guestStories[currentIndex];
 
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || reduceMotion) return;
 
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % guestStories.length);
     }, 6000);
 
     return () => clearInterval(interval);
-  }, [isPaused]);
+  }, [isPaused, reduceMotion]);
 
   const goToNext = () => {
     setCurrentIndex((prev) => (prev + 1) % guestStories.length);
@@ -41,22 +42,20 @@ export function GuestStories() {
   };
 
   return (
-    <section className="py-12 md:py-16 bg-muted/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-8 md:mb-12">
-          <p className="text-label text-secondary mb-2 tracking-[0.25em]">
-            FIELD REPORTS · REDACTED FOR MORALE
-          </p>
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3">
-            Guest &#34;Testimonials&#34;
+    <section aria-labelledby="guest-logs-h" className="relative">
+      <div className="mx-auto max-w-[90rem] px-5 py-24 md:px-10 md:py-32">
+        <div className="mb-12 max-w-3xl">
+          <p className="folio-label mb-3">Field reports, redacted for morale</p>
+          <h2 id="guest-logs-h" className="folio-display mb-4 text-[clamp(2.25rem,5vw,4rem)]">
+            Guest outcomes, <span className="italic normal-case">mostly</span> alive
           </h2>
-          <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto">
-            Real reviews from real survivors. Results may vary. Survival not guaranteed.
+          <p className="max-w-2xl text-base">
+            Recovered from the incident archive. Results may vary. Survival not guaranteed.
           </p>
         </div>
 
         <div
-          className="relative max-w-4xl mx-auto"
+          className="relative max-w-4xl"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >

@@ -1,6 +1,7 @@
 "use client";
 
 import { Scale } from "lucide-react";
+import { useAchievement } from "@/lib/hooks/useAchievement";
 import Link from "next/link";
 import { toast } from "sonner";
 import { useComparison } from "@/lib/hooks/useComparison";
@@ -11,6 +12,7 @@ interface CompareButtonProps {
 
 export function CompareButton({ bunkerId }: CompareButtonProps) {
   const { addBunker, removeBunker, isBunkerAdded, bunkerIds } = useComparison();
+  const unlock = useAchievement();
   const isAdded = isBunkerAdded(bunkerId);
   const handleToggle = () => {
     if (isAdded) {
@@ -23,6 +25,7 @@ export function CompareButton({ bunkerId }: CompareButtonProps) {
         return;
       }
       addBunker(bunkerId);
+      if (bunkerIds.length === 2) unlock("shopper");
     }
   };
 

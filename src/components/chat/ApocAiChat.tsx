@@ -4,9 +4,11 @@ import { Button } from "@/components/ui/button";
 import { Bot, X, Send } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { getApocAiResponse } from "@/lib/apocAiResponses";
+import { useAchievement } from "@/lib/hooks/useAchievement";
 
 export function ApocAiChat() {
     const [isOpen, setIsOpen] = useState(false);
+    const unlock = useAchievement();
     const [messages, setMessages] = useState<{ role: "bot" | "user"; text: string }[]>([
         {
             role: "bot",
@@ -56,7 +58,10 @@ export function ApocAiChat() {
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
                         exit={{ scale: 0 }}
-                        onClick={() => setIsOpen(true)}
+                        onClick={() => {
+                            setIsOpen(true);
+                            unlock("small-talk");
+                        }}
                         className="flex min-h-11 min-w-11 items-center justify-center gap-2 border border-[var(--bone)] bg-[var(--soot)] text-[var(--geiger)] shadow-[3px_3px_0_var(--oxide)] transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--geiger)] focus-visible:shadow-[0_0_0_2px_var(--soot)] md:px-4"
                         aria-label="Ask APOC-AI"
                     >

@@ -5,10 +5,20 @@ import { Button } from "@/components/ui/button";
 import { ApocMascot } from "@/components/ui/ApocMascot";
 import { useAppStore } from "@/lib/store";
 import { toast } from "sonner";
-import { User, Shield, Heart, Calendar, Settings, LogOut, ChevronRight, Radiation, Fingerprint, Award, Star, Map, Skull, Crosshair, Crown, Lock } from "lucide-react";
+import { User, Shield, Heart, Calendar, Settings, LogOut, ChevronRight, Radiation, Fingerprint, Award, Skull, Crown, Lock, Terminal, MessageSquare, Scale, Gamepad2, type LucideIcon } from "lucide-react";
+import { ACHIEVEMENTS, type AchievementId } from "@/lib/achievements";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useState, useEffect } from "react";
+
+const ACHIEVEMENT_ICONS: Record<AchievementId, LucideIcon> = {
+    booked: Shield,
+    raided: Skull,
+    shopper: Scale,
+    "small-talk": MessageSquare,
+    hacker: Terminal,
+    "code-breaker": Gamepad2,
+};
 
 // Animated counter component
 function AnimatedCounter({ value, duration = 1000 }: { value: number; duration?: number }) {
@@ -38,7 +48,7 @@ function AnimatedCounter({ value, duration = 1000 }: { value: number; duration?:
 export default function ProfilePage() {
     useEffect(() => { document.title = "Survivor Profile | APOC-BNB"; }, []);
 
-    const { favorites, bookings } = useAppStore();
+    const { favorites, bookings, achievements: unlockedIds } = useAppStore();
     const [survivorId] = useState(() => `SRV-${Math.random().toString(36).substring(2, 8).toUpperCase()}`);
 
     const menuItems = [
@@ -163,21 +173,26 @@ export default function ProfilePage() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.25 }}
-                    className="mb-8"
+                    className="mb-8 scroll-mt-28"
+                    id="achievements"
                 >
                     <div className="folio-label text-muted-foreground mb-3 px-1 border-b border-[var(--soot)] pb-2">ACHIEVEMENTS</div>
 
                     {/* Survival Rank Progress Bar */}
                     {(() => {
+                        const capsSpent = bookings
+                            .filter(b => b.status === "confirmed" && b.currency === "CAPS")
+                            .reduce((sum, b) => sum + b.total, 0);
                         const achievements = [
-                            { icon: Shield, label: "First Shelter", description: "Booked your first bunker", unlocked: bookings.length > 0, color: "primary" },
-                            { icon: Star, label: "5-Star Survivor", description: "Left a 5-star review", unlocked: false, color: "secondary" },
-                            { icon: Map, label: "Zone Explorer", description: "Visited 3+ zones", unlocked: false, color: "primary" },
-                            { icon: Heart, label: "Collector", description: "Saved 5+ favorites", unlocked: favorites.length >= 5, color: "accent" },
-                            { icon: Skull, label: "Death Defier", description: "Survived a Suicide Mission raid", unlocked: false, color: "accent" },
-                            { icon: Radiation, label: "Rad Resistant", description: "Stayed in a Rad Level 3+ bunker", unlocked: false, color: "secondary" },
-                            { icon: Crosshair, label: "Raider", description: "Joined 3+ raid parties", unlocked: false, color: "primary" },
-                            { icon: Crown, label: "Warlord VIP", description: "Spent 1000+ CAPS total", unlocked: false, color: "secondary" },
+                            ...ACHIEVEMENTS.map(a => ({
+                                icon: ACHIEVEMENT_ICONS[a.id],
+                                label: a.title,
+                                description: a.description,
+                                hint: a.hint,
+                                unlocked: unlockedIds.includes(a.id) || (a.id === "booked" && bookings.length > 0),
+                            })),
+                            { icon: Heart, label: "Collector", description: "Saved 5+ favorites.", hint: "Save 5 bunkers.", unlocked: favorites.length >= 5 },
+                            { icon: Crown, label: "Warlord VIP", description: "Spent 1000+ CAPS. Big spender.", hint: "Spend 1000 CAPS on bookings.", unlocked: capsSpent >= 1000 },
                         ];
                         const unlockedCount = achievements.filter(a => a.unlocked).length;
                         const percentage = Math.round((unlockedCount / achievements.length) * 100);
@@ -202,11 +217,11 @@ export default function ProfilePage() {
 
                                 {/* Achievement grid */}
                                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                                    {achievements.map((badge, index) => {
+                                    {achievements.map((badge) => {
                                         const IconComponent = badge.icon;
                                                                                 return (
                                             <div
-                                                key={index}
+                                                key={badge.label}
                                                 className={`relative p-3 border text-center transition-all ${
                                                     badge.unlocked
                                                         ? 'bg-[var(--bone)] border-[var(--soot)] shadow-[3px_3px_0_var(--soot)]'
@@ -223,7 +238,7 @@ export default function ProfilePage() {
                                                     <IconComponent className={`h-6 w-6 ${badge.unlocked ? 'text-foreground' : 'text-muted-foreground'}`} />
                                                 </div>
                                                 <div className={`text-xs font-bold uppercase ${badge.unlocked ? 'text-foreground' : 'text-muted-foreground'}`}>{badge.label}</div>
-                                                <div className="text-xs text-muted-foreground mt-0.5 leading-tight">{badge.description}</div>
+                                                <div className="text-xs text-muted-foreground mt-0.5 leading-tight">{badge.unlocked ? badge.description : badge.hint}</div>
                                             </div>
                                         );
                                     })}

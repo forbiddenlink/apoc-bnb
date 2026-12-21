@@ -1,3 +1,5 @@
+export type HostQuirk = "military" | "obsessive" | "dangerous" | "caring" | "eccentric" | "intense";
+
 export interface Bunker {
   id: string;
   title: string;
@@ -31,7 +33,7 @@ export interface Host {
   isSuperhost: boolean;
   yearsHosting: number;
   bio?: string;
-  quirk?: "military" | "obsessive" | "dangerous" | "caring" | "eccentric" | "intense";
+  quirk?: HostQuirk;
   quirkLabel?: string;
 }
 
@@ -89,6 +91,7 @@ export interface SearchFilters {
   guests: number;
   amenities: string[];
   maxRadLevel: number;
+  hostQuirks: HostQuirk[];
 }
 
 // Bookings

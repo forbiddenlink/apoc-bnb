@@ -1,8 +1,11 @@
-import { expect, test, describe } from 'vitest'
+import { expect, test, describe, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { BunkerCard } from './BunkerCard'
 import '@testing-library/jest-dom'
 import { mockBunkers } from '@/lib/data/bunkers'
+
+// CompareButton's achievement toast navigates with the App Router
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }))
 
 describe('BunkerCard', () => {
     const bunker = mockBunkers[0]

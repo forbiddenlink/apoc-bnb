@@ -6,6 +6,7 @@ import { Star, MapPin } from "lucide-react";
 import { Bunker } from "@/types";
 import { FavoriteButton } from "@/components/ui/FavoriteButton";
 import { CompareButton } from "@/components/ui/CompareButton";
+import { HostQuirkBadge } from "@/components/ui/HostQuirkBadge";
 import { cn } from "@/lib/utils";
 import { sectorCode } from "@/components/home/geiger";
 
@@ -97,6 +98,12 @@ export function BunkerCard({
                                 {bunker.rating.toFixed(1)}
                             </span>
                         </div>
+
+                        {bunker.host.quirk && bunker.host.quirkLabel && (
+                            <div className="mb-1">
+                                <HostQuirkBadge quirk={bunker.host.quirk} label={bunker.host.quirkLabel} size="sm" animated={false} />
+                            </div>
+                        )}
 
                         {/* Specs */}
                         <div className="grid grid-cols-2 gap-2 my-3 text-sm text-muted-foreground">

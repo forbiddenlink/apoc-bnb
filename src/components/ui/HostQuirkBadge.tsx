@@ -1,12 +1,15 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import type { HostQuirk } from "@/types";
 import { Shield, Zap, Skull, Heart, Brain, Flame } from "lucide-react";
 
 interface HostQuirkBadgeProps {
-  quirk: "military" | "obsessive" | "dangerous" | "caring" | "eccentric" | "intense";
+  quirk: HostQuirk;
   label: string;
   size?: "sm" | "md" | "lg";
+  /** Loop the icon animation. Off for dense grids, and always off under reduced motion. */
+  animated?: boolean;
 }
 
 const quirkConfig = {
@@ -60,8 +63,10 @@ const sizeConfig = {
   lg: "text-base px-4 py-2",
 };
 
-export function HostQuirkBadge({ quirk, label, size = "md" }: HostQuirkBadgeProps) {
+export function HostQuirkBadge({ quirk, label, size = "md", animated = true }: HostQuirkBadgeProps) {
   const config = quirkConfig[quirk];
+  const reduceMotion = useReducedMotion();
+  const loop = animated && !reduceMotion;
   const Icon = config.icon;
 
   return (
@@ -72,7 +77,7 @@ export function HostQuirkBadge({ quirk, label, size = "md" }: HostQuirkBadgeProp
       className={`inline-flex items-center gap-2 rounded-full border ${config.bg} ${config.border} ${sizeConfig[size]} font-bold uppercase tracking-wide ${config.color}`}
     >
       <motion.div
-        animate={config.animation}
+        animate={loop ? config.animation : undefined}
         transition={{
           repeat: Infinity,
           duration: 2,

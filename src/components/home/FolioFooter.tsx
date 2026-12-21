@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { IncidentCounter } from '@/components/ui/IncidentCounter'
 
 const links = [
   { href: '/search', label: 'Find a bunker' },
@@ -26,6 +27,7 @@ export function FolioFooter() {
             </Link>
           ))}
         </nav>
+        <IncidentCounter className="mt-8" />
         <p className="folio-label mt-6 text-[var(--vellum)]/70">
           A parody. No bunkers were rented, no rads were measured.
         </p>

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { SlidersHorizontal, ShieldCheck, X, Radiation, Target, Users, Sparkles } from "lucide-react";
 import { useAppStore } from "@/lib/store";
 import { Modal } from "@/components/ui/Modal";
+import type { HostQuirk } from "@/types";
 
 // Common amenities for filtering
 const COMMON_AMENITIES = [
@@ -14,6 +15,15 @@ const COMMON_AMENITIES = [
   { id: "4", name: "Escape Tunnel", icon: "map" },
   { id: "5", name: "Hydroponic Garden", icon: "leaf" },
   { id: "6", name: "Armory Access", icon: "crosshair" },
+];
+
+const HOST_QUIRKS: { id: HostQuirk; name: string; note: string }[] = [
+  { id: "caring", name: "Caring", note: "Will tuck you in. Firmly." },
+  { id: "eccentric", name: "Eccentric", note: "Talks to the water tank." },
+  { id: "obsessive", name: "Obsessive", note: "Labels the labels." },
+  { id: "military", name: "Military", note: "0400 roll call, no exceptions." },
+  { id: "intense", name: "Intense", note: "Eye contact is mandatory." },
+  { id: "dangerous", name: "Dangerous", note: "Waiver required. Twice." },
 ];
 
 export function FilterPanel() {
@@ -52,6 +62,7 @@ export function FilterPanel() {
     searchFilters.amenities.length > 0,
     searchFilters.location.length > 0,
     searchFilters.maxRadLevel < 10,
+    searchFilters.hostQuirks.length > 0,
   ].filter(Boolean).length;
 
   return (
@@ -281,6 +292,39 @@ export function FilterPanel() {
               })}
             </div>
           </div>
+
+          {/* Host temperament */}
+          <fieldset>
+            <legend className="text-label text-foreground mb-3 block">
+              Host Temperament
+            </legend>
+            <div className="grid grid-cols-2 gap-2">
+              {HOST_QUIRKS.map((quirk) => {
+                const isSelected = tempFilters.hostQuirks.includes(quirk.id);
+                return (
+                  <button
+                    key={quirk.id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => {
+                      const hostQuirks = isSelected
+                        ? tempFilters.hostQuirks.filter((id) => id !== quirk.id)
+                        : [...tempFilters.hostQuirks, quirk.id];
+                      setTempFilters({ ...tempFilters, hostQuirks });
+                    }}
+                    className={`p-3 border text-sm text-left transition-all ${
+                      isSelected
+                        ? "border-[var(--soot)] bg-[var(--soot)] text-[var(--geiger)]"
+                        : "border-border hover:border-primary/50 bg-muted"
+                    }`}
+                  >
+                    <span className="block font-medium">{quirk.name}</span>
+                    <span className={`block text-xs ${isSelected ? "opacity-80" : "text-muted-foreground"}`}>{quirk.note}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
 
           {/* Action Buttons */}
           <div className="flex gap-3 pt-4 border-t border-primary/20">
