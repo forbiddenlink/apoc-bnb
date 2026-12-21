@@ -215,7 +215,7 @@ export default function SearchPage() {
                                 >
                                     <RadarSweep />
                                     <p className="folio-label font-bold mb-2">SECTOR EMPTY</p>
-                                    <p className="text-body-sm text-muted-foreground">No bunkers match current parameters.</p>
+                                    <p className="text-body-sm text-muted-foreground">No bunkers match. The wasteland is empty. Suspiciously empty.</p>
                                     <p className="folio-label text-muted-foreground mt-4">
                                         Adjust filters to expand search radius.
                                     </p>

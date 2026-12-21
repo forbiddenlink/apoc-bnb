@@ -117,7 +117,7 @@ export function BunkerComparison() {
           <div className="text-label text-secondary">NO TARGETS SELECTED</div>
           <h2 className="text-h3 font-bold text-foreground">Analysis Queue Empty</h2>
           <p className="text-body-sm text-muted-foreground">
-            Add bunkers to your comparison from their detail pages to see a side-by-side tactical breakdown.
+            Add bunkers from their detail pages to compare them side by side. Up to three. Choosing is the hard part. Surviving is the other hard part.
           </p>
           <Link
             href="/search"

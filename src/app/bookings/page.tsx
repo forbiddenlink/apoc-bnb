@@ -250,7 +250,7 @@ export default function BookingsPage() {
                             </h2>
                             <p className="mb-8 text-muted-foreground">
                                 You haven&apos;t secured any shelters yet. When the bombs drop,
-                                you&apos;ll want somewhere safe to hide.
+                                &quot;I was going to book one&quot; is not a structural material.
                             </p>
                             <Link href="/search">
                                 <Button variant="default" size="lg" className="min-h-11 gap-2">
