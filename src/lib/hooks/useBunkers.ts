@@ -36,7 +36,7 @@ export function useBunkers(
   });
 
   // Extract client-side filter values for dependency tracking
-  const { minPrice, maxRadLevel, guests, amenities } = filters;
+  const { minPrice, maxRadLevel, guests, amenities, hostQuirks } = filters;
 
   // Access query data directly for dependency
   const queryBunkers = query.data?.bunkers;
@@ -61,6 +61,13 @@ export function useBunkers(
         return false;
       }
 
+      // host temperament filtering (not supported by API): match any selected quirk
+      if (hostQuirks && hostQuirks.length > 0) {
+        if (!bunker.host.quirk || !hostQuirks.includes(bunker.host.quirk)) {
+          return false;
+        }
+      }
+
       // amenities filtering (not supported by API)
       if (amenities && amenities.length > 0) {
         const bunkerAmenityIds = bunker.amenities.map((a) => a.id);
@@ -71,7 +78,7 @@ export function useBunkers(
 
       return true;
     });
-  }, [queryBunkers, minPrice, maxRadLevel, guests, amenities]);
+  }, [queryBunkers, minPrice, maxRadLevel, guests, amenities, hostQuirks]);
 
   return {
     bunkers,

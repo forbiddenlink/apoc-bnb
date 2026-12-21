@@ -3,6 +3,7 @@
 import type { Bunker } from "@/types";
 import { useComparison } from "@/lib/hooks/useComparison";
 import { useBunkers } from "@/lib/hooks/useBunkers";
+import { SignalLost } from "@/components/ui/SignalLost";
 import { X, AlertTriangle, Loader2, Trophy, Target, Radiation, Shield } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -65,7 +66,7 @@ function ComparisonBar({ value, max, color, label }: { value: number; max: numbe
 
 export function BunkerComparison() {
   const { bunkerIds, removeBunker, clearAll } = useComparison();
-  const { bunkers, isLoading } = useBunkers();
+  const { bunkers, isLoading, isError, refetch } = useBunkers();
 
   const comparedBunkers = bunkerIds
     .map(id => bunkers.find(b => b.id === id))
@@ -84,6 +85,14 @@ export function BunkerComparison() {
           <Loader2 className="h-12 w-12 mx-auto text-secondary animate-spin" />
           <p className="text-mono text-sm text-muted-foreground">ANALYZING BUNKER DATA...</p>
         </div>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center">
+        <SignalLost onRetry={() => refetch()} />
       </div>
     );
   }

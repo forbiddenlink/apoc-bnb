@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, X, Radiation, Heart, CalendarCheck, Search, Home, Skull } from "lucide-react";
+import { Menu, X, Radiation, Heart, CalendarCheck, Search, Home, Skull, Scale } from "lucide-react";
+import { announceSignInOffline, announceSurvivorsOnly } from "@/lib/auth-offline";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAppStore } from "@/lib/store";
@@ -28,6 +29,7 @@ export function MobileMenu({ buttonClassName }: { buttonClassName?: string }) {
     { href: "/search", label: "Find a Bunker", icon: Search },
     { href: "/host", label: "Become a Warlord", icon: Skull },
     { href: "/experiences", label: "Raid Parties", icon: Radiation },
+    { href: "/compare", label: "Compare Bunkers", icon: Scale },
   ];
 
   return (
@@ -148,10 +150,10 @@ export function MobileMenu({ buttonClassName }: { buttonClassName?: string }) {
 
               {/* Footer Actions */}
               <div className="p-4 border-t border-white/10 space-y-3 bg-black/40">
-                <Button variant="tactical" size="sm" className="w-full justify-start">
+                <Button variant="tactical" size="sm" className="w-full justify-start" onClick={announceSignInOffline}>
                   Sign In
                 </Button>
-                <Button variant="tactical-gold" size="sm" className="w-full gap-2 justify-center shadow-[0_0_15px_rgba(212,175,55,0.15)]">
+                <Button variant="tactical-gold" size="sm" className="w-full gap-2 justify-center shadow-[0_0_15px_rgba(212,175,55,0.15)]" onClick={announceSurvivorsOnly}>
                   <Radiation className="h-4 w-4" />
                   <span>Survivors Only</span>
                 </Button>

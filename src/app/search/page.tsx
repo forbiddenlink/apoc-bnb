@@ -5,10 +5,12 @@ import { Navbar } from "@/components/layout/Navbar";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { FilterPanel } from "@/components/search/FilterPanel";
 import { BunkerListSkeleton } from "@/components/ui/BunkerSkeleton";
+import { SignalLost } from "@/components/ui/SignalLost";
+import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/lib/store";
 import { useBunkers } from "@/lib/hooks/useBunkers";
 import { usePrefetchBunker } from "@/lib/hooks/useBunker";
-import { Star, MapPin, Radiation, Radio, Shield } from "lucide-react";
+import { Star, MapPin, Radio, Shield } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
@@ -158,8 +160,8 @@ function BunkerListItem({
 export default function SearchPage() {
     useEffect(() => { document.title = "Find a Bunker | APOC-BNB"; }, []);
 
-    const { searchFilters } = useAppStore();
-    const { bunkers, total, isLoading, isError } = useBunkers(searchFilters);
+    const { searchFilters, resetSearchFilters } = useAppStore();
+    const { bunkers, total, isLoading, isError, refetch } = useBunkers(searchFilters);
     const [hoveredBunkerId, setHoveredBunkerId] = useState<string | null>(null);
 
     return (
@@ -192,22 +194,7 @@ export default function SearchPage() {
                         <div className="flex-1 overflow-y-auto p-3 md:p-4 pb-44 md:pb-4">
                             {isLoading && <BunkerListSkeleton />}
 
-                            {isError && (
-                                <motion.div
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    className="text-center py-12 px-4"
-                                >
-                                    <div className="relative w-20 h-20 mx-auto mb-4">
-                                        <Radiation className="h-20 w-20 text-accent" />
-                                    </div>
-                                    <p className="folio-label font-bold text-accent mb-2">SIGNAL LOST</p>
-                                    <p className="text-body-sm text-muted-foreground">Failed to load bunkers. Check your connection.</p>
-                                    <div className="mt-4 folio-label text-muted-foreground">
-                                        ERROR CODE: RAD_INTERFERENCE_01
-                                    </div>
-                                </motion.div>
-                            )}
+                            {isError && <SignalLost onRetry={() => refetch()} />}
 
                             <AnimatePresence mode="popLayout">
                                 {!isLoading && !isError && bunkers.map((bunker, index) => (
@@ -232,6 +219,9 @@ export default function SearchPage() {
                                     <p className="folio-label text-muted-foreground mt-4">
                                         Adjust filters to expand search radius.
                                     </p>
+                                    <Button variant="outline" size="sm" className="mt-6 min-h-11" onClick={resetSearchFilters}>
+                                        Reset all filters
+                                    </Button>
                                 </motion.div>
                             )}
                         </div>

@@ -9,7 +9,7 @@ import { useAppStore } from "@/lib/store";
 import { DefconIndicator } from "@/components/ui/DefconIndicator";
 import { SystemStatusCompact } from "@/components/ui/SystemStatus";
 import { ApocMascot } from "@/components/ui/ApocMascot";
-import { toast } from "sonner";
+import { announceSignInOffline, announceSurvivorsOnly } from "@/lib/auth-offline";
 import { cn } from "@/lib/utils";
 
 function NavLink({
@@ -239,12 +239,7 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "folio" 
                         variant="tactical"
                         folio={folio}
                         className="hidden lg:flex"
-                        onClick={() =>
-                            toast.info("Authentication systems offline.", {
-                                description:
-                                    "Survivor ID verification requires a working satellite uplink.",
-                            })
-                        }
+                        onClick={announceSignInOffline}
                     >
                         Sign In
                     </ScanLineButton>
@@ -252,12 +247,7 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "folio" 
                         variant="tactical-gold"
                         folio={folio}
                         className={folio ? undefined : "shadow-[0_0_15px_rgba(212,175,55,0.15)]"}
-                        onClick={() =>
-                            toast.info("Survivors Only access coming soon.", {
-                                description:
-                                    "Elite membership requires 3+ confirmed apocalypse survivals.",
-                            })
-                        }
+                        onClick={announceSurvivorsOnly}
                     >
                         <Skull className="h-4 w-4" />
                         <span className="hidden sm:inline">Survivors Only</span>

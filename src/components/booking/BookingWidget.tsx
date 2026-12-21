@@ -8,6 +8,8 @@ import { toast } from "sonner";
 import { Confetti } from "@/components/ui/Confetti";
 import { Modal } from "@/components/ui/Modal";
 import { BookingConfirmation } from "@/components/booking/BookingConfirmation";
+import { RaidModal } from "@/components/booking/RaidModal";
+import { ESCORT_FEE, RaidError, type RaidReport } from "@/lib/raid";
 import { useBookBunker } from "@/lib/hooks/useBookBunker";
 import { useSoundEffects } from "@/lib/hooks/useSoundEffects";
 import { cn } from "@/lib/utils";
@@ -68,6 +70,7 @@ export function BookingWidget({
     const [confirmationNumber, setConfirmationNumber] = useState("");
     const [showBreakdown, setShowBreakdown] = useState(false);
     const [isHovered, setIsHovered] = useState(false);
+    const [raid, setRaid] = useState<RaidReport | null>(null);
 
     const bookBunker = useBookBunker();
     const { playSuccess, playError, playClick } = useSoundEffects();
@@ -79,6 +82,26 @@ export function BookingWidget({
     const oxygenTax = currency === "CAPS" ? Math.floor(total * 0.15) : Number((total * 0.15).toFixed(4));
     const protectionFee = currency === "CAPS" ? Math.floor(total * 0.10) : Number((total * 0.10).toFixed(4));
     const finalTotal = currency === "CAPS" ? total + oxygenTax + protectionFee : Number((total + oxygenTax + protectionFee).toFixed(4));
+
+    const escortFee = currency === "CAPS" ? ESCORT_FEE : Number((ESCORT_FEE / 10000).toFixed(4));
+
+    const submitBooking = (total: number) => {
+        bookBunker.mutate(
+            { bunkerId, bunkerName, guests, nights, total, currency },
+            {
+                onSuccess: (data) => {
+                    setConfirmationNumber(data.booking.confirmationNumber);
+                    setShowConfetti(true);
+                    setShowConfirmation(true);
+                    playSuccess();
+                },
+                onError: (error) => {
+                    playError();
+                    if (error instanceof RaidError) setRaid(error.raid);
+                },
+            }
+        );
+    };
 
     const handleBooking = () => {
         if (guests < 1) {
@@ -93,18 +116,13 @@ export function BookingWidget({
         }
 
         playClick();
-        bookBunker.mutate(
-            { bunkerId, bunkerName, guests, nights, total: finalTotal, currency },
-            {
-                onSuccess: (data) => {
-                    setConfirmationNumber(data.booking.confirmationNumber);
-                    setShowConfetti(true);
-                    setShowConfirmation(true);
-                    playSuccess();
-                },
-                onError: () => playError(),
-            }
-        );
+        submitBooking(finalTotal);
+    };
+
+    const retryWithEscort = () => {
+        setRaid(null);
+        playClick();
+        submitBooking(Number((finalTotal + escortFee).toFixed(4)));
     };
 
     return (
@@ -121,6 +139,13 @@ export function BookingWidget({
                     onClose={() => { setShowConfirmation(false); setShowConfetti(false); }}
                 />
             </Modal>
+
+            <RaidModal
+                raid={raid}
+                escortFee={`${escortFee} ${currency}`}
+                onRetry={retryWithEscort}
+                onClose={() => setRaid(null)}
+            />
 
             <motion.div
                 initial={{ opacity: 0, y: 20 }}

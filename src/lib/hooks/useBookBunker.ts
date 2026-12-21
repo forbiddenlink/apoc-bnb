@@ -1,6 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { createBooking } from "@/lib/api/bookings";
+import { useAchievement } from "@/lib/hooks/useAchievement";
+import { RaidError } from "@/lib/raid";
 import { useAppStore } from "@/lib/store";
 import type { Booking, CreateBookingRequest } from "@/types";
 
@@ -12,7 +14,8 @@ export const bookingKeys = {
 };
 
 export function useBookBunker() {
-  const { addBooking, removeBooking } = useAppStore();
+  const { addBooking, removeBooking, reportIncident } = useAppStore();
+  const unlock = useAchievement();
 
   return useMutation({
     mutationFn: createBooking,
@@ -45,6 +48,7 @@ export function useBookBunker() {
 
       // Add confirmed booking from server
       addBooking(data.booking);
+      unlock("booked");
     },
     onError: (error, _request, context) => {
       // Rollback: remove optimistic booking
@@ -52,7 +56,14 @@ export function useBookBunker() {
         removeBooking(context.optimisticBookingId);
       }
 
-      // Show error toast
+      // A raid is an in-world event: the widget shows its own modal, and the
+      // "days since last incident" board resets.
+      if (error instanceof RaidError) {
+        reportIncident();
+        unlock("raided");
+        return;
+      }
+
       toast.error(error instanceof Error ? error.message : "Booking failed. Please try again.");
     },
   });
