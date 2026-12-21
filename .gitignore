@@ -48,3 +48,6 @@ next-env.d.ts
 .claude/tsc-cache/
 
 .claude/settings.local.json
+
+# Playwright MCP session artifacts (logs can capture secrets)
+.playwright-mcp/
