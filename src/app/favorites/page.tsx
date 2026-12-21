@@ -7,6 +7,7 @@ import { BunkerListSkeleton } from "@/components/ui/BunkerSkeleton";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/lib/store";
 import { useBunkers } from "@/lib/hooks/useBunkers";
+import { SignalLost } from "@/components/ui/SignalLost";
 import { Heart, Search, Radiation, Target, Crosshair } from "lucide-react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -15,7 +16,7 @@ export default function FavoritesPage() {
     useEffect(() => { document.title = "Watchlist | APOC-BNB"; }, []);
 
     const { favorites } = useAppStore();
-    const { bunkers, isLoading } = useBunkers();
+    const { bunkers, isLoading, isError, refetch } = useBunkers();
 
     const favoriteBunkers = bunkers.filter((bunker) =>
         favorites.includes(bunker.id)
@@ -57,6 +58,8 @@ export default function FavoritesPage() {
 
                 {isLoading ? (
                     <BunkerListSkeleton count={favorites.length || 4} />
+                ) : isError ? (
+                    <SignalLost onRetry={() => refetch()} />
                 ) : favoriteBunkers.length > 0 ? (
                     <AnimatePresence mode="popLayout">
                         <motion.div

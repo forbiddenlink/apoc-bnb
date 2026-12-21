@@ -25,21 +25,21 @@ const footerLinks = {
     ],
     hosting: [
         { label: "Become a Warlord", href: "/host" },
-        { label: "Host Resources", href: "#" },
-        { label: "Insurance Claims", href: "#" },
-        { label: "Community Forum", href: "#" },
+        { label: "Host Resources", href: "/host" },
+        { label: "Insurance Claims", href: "/terms" },
+        { label: "Community Forum", href: "/experiences" },
     ],
     support: [
-        { label: "Emergency Protocol", href: "#" },
+        { label: "Emergency Protocol", href: "/faq" },
         { label: "Radiation FAQ", href: "/faq" },
-        { label: "Contact Bunker HQ", href: "#" },
-        { label: "Report Mutant", href: "#" },
+        { label: "Contact Bunker HQ", href: "/about" },
+        { label: "Report Mutant", href: "/terminal" },
     ],
     legal: [
         { label: "Terms of Survival", href: "/terms" },
         { label: "Privacy Bunker", href: "/terms" },
         { label: "Liability Waiver", href: "/terms" },
-        { label: "Cookie Rations", href: "#" },
+        { label: "Cookie Rations", href: "/terms" },
     ],
 };
 

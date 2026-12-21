@@ -1,7 +1,10 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { useAchievement } from "@/lib/hooks/useAchievement";
 import { getRandomLogs, getRandomIncidentLogs, type ClassifiedEntry, type ClassifiedIncidentLog } from "@/lib/data/terminal-logs";
 
 // Generate random words for password guessing
@@ -23,6 +26,8 @@ interface TerminalWord {
 }
 
 export function TerminalHacking() {
+  const unlock = useAchievement();
+  const router = useRouter();
   const [, setAttempts] = useState(4);
   const [isHacked, setIsHacked] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
@@ -120,6 +125,7 @@ export function TerminalHacking() {
     if (clickedWord.isPassword) {
       setMessages(prev => [...prev, "> ACCESS GRANTED", "> LOADING CLASSIFIED FILES...", "> DECRYPTING INCIDENT REPORTS..."]);
       setIsHacked(true);
+      unlock("hacker");
       setLogs(getRandomLogs(5));
       setIncidentLogs(getRandomIncidentLogs(4));
       return;
@@ -142,7 +148,16 @@ export function TerminalHacking() {
 
     // Remove clicked word
     setWords(prevWords => prevWords.filter(w => w.id !== clickedWord.id));
-  }, [isHacked, isLocked]);
+  }, [isHacked, isLocked, unlock]);
+
+  // Esc leaves the terminal, matching the "[ESC] EXIT" hint in the header
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") router.push("/");
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [router]);
 
   const resetGame = () => {
     setAttempts(4);
@@ -182,6 +197,15 @@ export function TerminalHacking() {
       <div className="fixed inset-0 pointer-events-none bg-green-500/5 mix-blend-screen" />
 
       <div className="max-w-4xl mx-auto">
+        <div className="mb-4 flex justify-end">
+          <Link
+            href="/"
+            className="inline-flex min-h-11 items-center border border-green-500/50 px-3 text-sm uppercase tracking-widest hover:bg-green-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-500"
+          >
+            [ESC] Exit terminal
+          </Link>
+        </div>
+
         {/* Messages Panel */}
         <div className="mb-8 p-4 border-2 border-green-500/50 bg-black/80 backdrop-blur-sm">
           <AnimatePresence mode="popLayout">

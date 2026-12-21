@@ -57,6 +57,8 @@ function BookingCard({ booking, index }: { booking: Booking; index: number }) {
     };
 
     const status = statusConfig[booking.status];
+    const updateBookingStatus = useAppStore((s) => s.updateBookingStatus);
+    const [confirmingCancel, setConfirmingCancel] = useState(false);
 
     return (
         <motion.div
@@ -104,12 +106,47 @@ function BookingCard({ booking, index }: { booking: Booking; index: number }) {
                 <div className="folio-label text-muted-foreground">
                     MISSION ID: <span className="font-bold text-foreground">{booking.confirmationNumber}</span>
                 </div>
-                <Link href={`/bunkers/${booking.bunkerId}`}>
-                    <Button variant="ghost" size="sm" className="min-h-11 gap-1 hover:bg-[var(--vellum)] hover:text-primary">
-                        <MapPin className="h-3 w-3" />
-                        View Location
-                    </Button>
-                </Link>
+                <div className="flex flex-wrap items-center gap-1">
+                    {booking.status === "confirmed" && (
+                        confirmingCancel ? (
+                            <>
+                                <span className="folio-label text-[var(--oxide)]">Abandon this bunker?</span>
+                                <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    className="min-h-11 text-[var(--oxide)] hover:bg-[var(--vellum)]"
+                                    onClick={() => updateBookingStatus(booking.id, "cancelled")}
+                                >
+                                    Yes, cancel
+                                </Button>
+                                <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    className="min-h-11 hover:bg-[var(--vellum)]"
+                                    onClick={() => setConfirmingCancel(false)}
+                                >
+                                    Keep it
+                                </Button>
+                            </>
+                        ) : (
+                            <Button
+                                variant="ghost"
+                                size="sm"
+                                className="min-h-11 gap-1 hover:bg-[var(--vellum)] hover:text-[var(--oxide)]"
+                                onClick={() => setConfirmingCancel(true)}
+                            >
+                                <XCircle className="h-3 w-3" />
+                                Cancel booking
+                            </Button>
+                        )
+                    )}
+                    <Link href={`/bunkers/${booking.bunkerId}`}>
+                        <Button variant="ghost" size="sm" className="min-h-11 gap-1 hover:bg-[var(--vellum)] hover:text-primary">
+                            <MapPin className="h-3 w-3" />
+                            View Location
+                        </Button>
+                    </Link>
+                </div>
             </div>
         </motion.div>
     );

@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { CheckCircle, Calendar, AlertTriangle, Clipboard, ShieldCheck, Radio, Share2 } from "lucide-react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { Confetti } from "@/components/ui/Confetti";
@@ -300,15 +301,20 @@ export function BookingConfirmation({
         </p>
       </div>
 
-      {/* Close Button */}
-      <Button
-        variant="default"
-        size="lg"
-        className="w-full"
-        onClick={onClose}
-      >
-        RETURN TO BASE
-      </Button>
+      {/* Actions */}
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <Button asChild variant="outline" size="lg" className="flex-1">
+          <Link href="/bookings">VIEW MISSION LOG</Link>
+        </Button>
+        <Button
+          variant="default"
+          size="lg"
+          className="flex-1"
+          onClick={onClose}
+        >
+          RETURN TO BASE
+        </Button>
+      </div>
     </div>
   );
 }
