@@ -170,7 +170,7 @@ export default function SearchPage() {
             <div style={{ fontFamily: 'var(--font-sans), sans-serif' }}>
                 <Navbar variant="folio" />
             </div>
-            <div id="main-content" className="folio folio-inner flex min-h-screen flex-col overflow-x-clip">
+            <main id="main-content" className="folio folio-inner flex min-h-screen flex-col overflow-x-clip">
 
             <div className="flex-1 flex flex-col pt-20 lg:h-[100vh]">
                 {/* Operations Center Header */}
@@ -260,7 +260,7 @@ export default function SearchPage() {
                     </div>
                 </div>
             </div>
-            </div>
+            </main>
 
             <div style={{ fontFamily: 'var(--font-sans), sans-serif' }}>
                 <MobileBottomNav />
