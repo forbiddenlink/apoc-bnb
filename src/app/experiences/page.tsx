@@ -93,7 +93,7 @@ export default function ExperiencesPage() {
                                                 parseInt(raid.successRate) >= 80 ? 'text-green-500' :
                                                 parseInt(raid.successRate) >= 60 ? 'text-accent' :
                                                 parseInt(raid.successRate) >= 40 ? 'text-orange-500' :
-                                                'text-destructive'
+                                                'text-red-400'
                                             }`}>
                                                 {raid.successRate}
                                             </span>
@@ -112,7 +112,7 @@ export default function ExperiencesPage() {
                                             />
                                         </div>
                                         {parseInt(raid.successRate) < 50 && (
-                                            <div className="flex items-center gap-1 mt-1 text-xs text-destructive">
+                                            <div className="flex items-center gap-1 mt-1 text-xs text-red-400">
                                                 <AlertTriangle className="h-3 w-3" />
                                                 <span className="uppercase font-bold tracking-wide">High casualty risk</span>
                                             </div>

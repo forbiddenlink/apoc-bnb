@@ -110,7 +110,7 @@ export function GuestStories() {
                       Stayed at {currentStory.bunkerRef}
                     </p>
                   </div>
-                  <div className="flex gap-0.5" aria-label={`${currentStory.rating} star rating`}>
+                  <div className="flex gap-0.5" role="img" aria-label={`${currentStory.rating} star rating`}>
                     {renderStars(currentStory.rating)}
                   </div>
                 </div>
@@ -123,10 +123,10 @@ export function GuestStories() {
                 type="button"
                 onClick={goToPrev}
                 className="inline-flex items-center gap-1.5 border border-secondary/40 bg-black/80 px-3 py-2 text-xs font-mono uppercase tracking-widest text-secondary hover:bg-secondary/15 hover:border-secondary transition-colors"
-                aria-label="Previous story"
               >
-                <ChevronLeft className="h-4 w-4" />
-                <span className="hidden sm:inline">Prev</span>
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                <span className="sr-only sm:not-sr-only">Prev</span>
+                <span className="sr-only"> story</span>
               </button>
 
               <div className="flex justify-center gap-2 flex-wrap">
@@ -135,14 +135,19 @@ export function GuestStories() {
                     key={index}
                     type="button"
                     onClick={() => setCurrentIndex(index)}
-                    className={`h-2 rounded-full transition-all ${
-                      index === currentIndex
-                        ? "bg-secondary w-8"
-                        : "bg-secondary/30 w-2 hover:bg-secondary/50"
-                    }`}
+                    className="group flex h-6 min-w-6 items-center justify-center"
                     aria-label={`Go to story ${index + 1}`}
                     aria-current={index === currentIndex ? "true" : undefined}
-                  />
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`h-2 rounded-full transition-all ${
+                        index === currentIndex
+                          ? "bg-secondary w-8"
+                          : "bg-secondary/30 w-2 group-hover:bg-secondary/50"
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
 
@@ -150,10 +155,10 @@ export function GuestStories() {
                 type="button"
                 onClick={goToNext}
                 className="inline-flex items-center gap-1.5 border border-secondary/40 bg-black/80 px-3 py-2 text-xs font-mono uppercase tracking-widest text-secondary hover:bg-secondary/15 hover:border-secondary transition-colors"
-                aria-label="Next story"
               >
-                <span className="hidden sm:inline">Next</span>
-                <ChevronRight className="h-4 w-4" />
+                <span className="sr-only sm:not-sr-only">Next</span>
+                <span className="sr-only"> story</span>
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </div>

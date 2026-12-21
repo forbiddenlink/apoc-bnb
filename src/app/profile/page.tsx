@@ -9,7 +9,14 @@ import { User, Shield, Heart, Calendar, Settings, LogOut, ChevronRight, Radiatio
 import { ACHIEVEMENTS, type AchievementId } from "@/lib/achievements";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
+
+// Random per visit, but only on the client: rendering it on the server
+// would never match the client's value and React throws a hydration error.
+let survivorIdCache: string | null = null;
+const getSurvivorId = (): string =>
+    (survivorIdCache ??= `SRV-${Math.random().toString(36).substring(2, 8).toUpperCase()}`);
+const noopSubscribe = (): (() => void) => () => {};
 
 const ACHIEVEMENT_ICONS: Record<AchievementId, LucideIcon> = {
     booked: Shield,
@@ -49,7 +56,7 @@ export default function ProfilePage() {
     useEffect(() => { document.title = "Survivor Profile | APOC-BNB"; }, []);
 
     const { favorites, bookings, achievements: unlockedIds } = useAppStore();
-    const [survivorId] = useState(() => `SRV-${Math.random().toString(36).substring(2, 8).toUpperCase()}`);
+    const survivorId = useSyncExternalStore(noopSubscribe, getSurvivorId, () => "SRV-······");
 
     const menuItems = [
         { label: "My Favorites", icon: Heart, href: "/favorites", count: favorites.length, color: "text-accent" },

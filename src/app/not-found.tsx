@@ -152,7 +152,7 @@ export default function NotFound() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.6 }}
-              className="text-h1 md:text-display text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-500 uppercase tracking-tighter mb-6"
+              className="text-h1 md:text-display text-foreground uppercase tracking-tighter mb-6"
             >
               SECTOR NOT FOUND
             </motion.h1>

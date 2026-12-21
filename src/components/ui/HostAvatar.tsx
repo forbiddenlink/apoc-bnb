@@ -50,8 +50,8 @@ export function HostAvatar({
       "from-primary/20 to-primary/40 text-primary",
       "from-secondary/20 to-secondary/40 text-secondary",
       "from-accent/20 to-accent/40 text-accent",
-      "from-blue-500/20 to-blue-600/40 text-blue-300",
-      "from-purple-500/20 to-purple-600/40 text-purple-300",
+      "from-neutral-500/20 to-neutral-600/40 text-neutral-200",
+      "from-orange-500/20 to-orange-600/40 text-orange-300",
       "from-green-500/20 to-green-600/40 text-green-300",
     ];
     const hash = str.split('').reduce((acc, char) => {

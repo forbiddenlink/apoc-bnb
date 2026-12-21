@@ -37,7 +37,7 @@ const staggerContainer = {
 function ClassifiedStamp({ text = "DECLASSIFIED" }: { text?: string }) {
   return (
     <div className="absolute -right-2 -top-2 md:right-4 md:top-4 rotate-12 pointer-events-none">
-      <div className="border-2 border-accent/60 text-accent/60 px-3 py-1 text-xs md:text-sm font-black tracking-widest uppercase">
+      <div className="border-2 border-accent/60 text-accent px-3 py-1 text-xs md:text-sm font-black tracking-widest uppercase">
         {text}
       </div>
     </div>
@@ -84,7 +84,7 @@ export default function AboutPage() {
               <div className="absolute -right-1 top-1/2 -translate-y-1/2 w-2 h-2 bg-secondary animate-pulse rounded-full" />
             </div>
 
-            <h1 className="text-h1 md:text-display text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-500 uppercase tracking-tighter mb-6">
+            <h1 className="text-h1 md:text-display text-foreground uppercase tracking-tighter mb-6">
               The World That <GlitchText text="Was" className="text-primary text-glow" />
             </h1>
 
@@ -127,7 +127,7 @@ export default function AboutPage() {
               <ClassifiedStamp />
               <div className="border-l-4 border-secondary pl-6 italic text-muted-foreground">
                 &quot;Nobody agrees on what happened. Everyone agrees it was bad.&quot;
-                <span className="block mt-2 text-sm not-italic">— The Overseer, Vault 101 Replica</span>
+                <span className="block mt-2 text-sm not-italic">The Overseer, Vault 101 Replica</span>
               </div>
 
               <p className="text-foreground leading-relaxed">
@@ -232,7 +232,7 @@ export default function AboutPage() {
                 name="Mountain Territory"
                 status="Scenic Death"
                 statusColor="text-emerald-500"
-                description="Natural protection, stunning views, occasional avalanche. The mountains don't care what happened below—they're still majestic. Geothermal power makes this region surprisingly cozy. Bears are still bears."
+                description="Natural protection, stunning views, occasional avalanche. The mountains don't care what happened below. They're still majestic. Geothermal power makes this region surprisingly cozy. Bears are still bears."
                 radiation="Low"
                 threats={["Altitude sickness", "Regular bears", "Suspiciously large bears"]}
               />
@@ -453,7 +453,7 @@ export default function AboutPage() {
                 <p className="text-2xl font-bold text-foreground italic">
                   &quot;The world ended. Your standards didn&apos;t.&quot;
                 </p>
-                <p className="text-muted-foreground mt-2">— APOC-BNB founding principle, Year 1 PE</p>
+                <p className="text-muted-foreground mt-2">APOC-BNB founding principle, Year 1 PE</p>
               </div>
 
               <div className="p-8 space-y-6">

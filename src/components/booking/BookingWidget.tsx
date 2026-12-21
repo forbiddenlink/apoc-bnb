@@ -182,10 +182,12 @@ export function BookingWidget({
                         </div>
                         <span className="text-xs text-muted-foreground font-mono">/ night</span>
                     </div>
-                    <div className="flex gap-1 bg-[var(--vellum)] p-1 border border-[var(--soot)]" role="group">
+                    <div className="flex gap-1 bg-[var(--vellum)] p-1 border border-[var(--soot)]" role="group" aria-label="Price currency">
                         <button
                             type="button"
                             onClick={() => setCurrency("CAPS")}
+                            aria-label="Show prices in Bottle caps"
+                            aria-pressed={currency === "CAPS"}
                             className={cn(
                                 "flex h-11 w-11 items-center justify-center transition-colors",
                                 currency === "CAPS"
@@ -193,11 +195,13 @@ export function BookingWidget({
                                     : "text-muted-foreground hover:text-foreground hover:bg-foreground/5"
                             )}
                         >
-                            <Beer className="h-4 w-4" />
+                            <Beer className="h-4 w-4" aria-hidden="true" />
                         </button>
                         <button
                             type="button"
                             onClick={() => setCurrency("BTC")}
+                            aria-label="Show prices in Bitcoin"
+                            aria-pressed={currency === "BTC"}
                             className={cn(
                                 "flex h-11 w-11 items-center justify-center transition-colors",
                                 currency === "BTC"
@@ -205,7 +209,7 @@ export function BookingWidget({
                                     : "text-muted-foreground hover:text-foreground hover:bg-foreground/5"
                             )}
                         >
-                            <Coins className="h-4 w-4" />
+                            <Coins className="h-4 w-4" aria-hidden="true" />
                         </button>
                     </div>
                 </div>

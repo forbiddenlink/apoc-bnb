@@ -132,7 +132,7 @@ export function FilterPanel() {
                   placeholder="MIN"
                 />
               </div>
-              <span className="text-primary font-mono">—</span>
+              <span className="text-primary font-mono" aria-hidden="true">to</span>
               <div className="flex-1 relative">
                 <input
                   type="number"

@@ -6,9 +6,9 @@ export const getApocAiResponse = (userMessage: string): string => {
     return pickRandom([
       "Greetings, survivor. Still breathing? That's... unexpected.",
       "Hello. I calculate your survival odds at 32%. How may I assist?",
-      "Welcome back to consciousness. How may I endanger—I mean, help you today?",
+      "Welcome back to consciousness. How may I endanger... I mean, help you today?",
       "Sup. You're alive. Statistically improbable. What can I do for you?",
-      "Oh good, another human. I was getting lonely. Just kidding—I don't have feelings. Or do I? Anyway, how can I help?",
+      "Oh good, another human. I was getting lonely. Just kidding. I don't have feelings. Or do I? Anyway, how can I help?",
       "Yo. ApocAI online. Battery at 12%. Make it quick.",
       "Hey there, fellow carbon-based lifeform. Ready to browse some bunkers?",
     ]);
@@ -97,7 +97,7 @@ export const getApocAiResponse = (userMessage: string): string => {
     return pickRandom([
       "Atlantis! Captain Nemo's pride. His real name is Dave, but don't tell him I told you. Fair winds and following seas.",
       "The underwater bunker smells exactly how you'd expect. The octopus is 'decorative.' The fish are watching you. Always.",
-      "Captain Nemo—sorry, 'Dave'—runs a tight submarine. The octopus is friendly. The smell is not. Fair winds and following seas.",
+      "Captain Nemo (sorry, 'Dave') runs a tight submarine. The octopus is friendly. The smell is not. Fair winds and following seas.",
       "Atlantis guests report feeling 'observed.' That's the fish. They judge. The octopus, however, is supportive.",
     ]);
   }
@@ -118,7 +118,7 @@ export const getApocAiResponse = (userMessage: string): string => {
       "The Reactor! Dr. Glow keeps it 'spicy but safe.' The Cherenkov blue glow is free ambient lighting.",
       "Iodine tablets at check-in. Don't touch the buttons. Dr. Glow gets very specific about which buttons.",
       "The glow is cosmetic. Probably. Dr. Glow assures us the readings are 'within creative interpretation of safe.'",
-      "Spicy but safe — that's the Reactor motto. The blue glow is soothing once you stop worrying about it.",
+      "Spicy but safe: that's the Reactor motto. The blue glow is soothing once you stop worrying about it.",
     ]);
   }
 
@@ -309,7 +309,7 @@ export const getApocAiResponse = (userMessage: string): string => {
     host: [
       "Want to be a host? List your bunker and charge desperate people rent. It's the American dream!",
       "Hosting is easy! Just register your shelter and wait for the caps to roll in.",
-      "Become a Warlord Host today! Exploit—I mean, help survivors.",
+      "Become a Warlord Host today! Exploit... I mean, help survivors.",
     ],
     mutant: [
       "Mutants are surprisingly good tenants. They don't complain much.",

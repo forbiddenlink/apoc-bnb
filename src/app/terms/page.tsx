@@ -39,7 +39,7 @@ const staggerContainer = {
 function ClassifiedStamp({ text = "LEGALLY BINDING" }: { text?: string }) {
   return (
     <div className="absolute -right-2 -top-2 md:right-4 md:top-4 rotate-12 pointer-events-none">
-      <div className="border-2 border-accent/60 text-accent/60 px-3 py-1 text-xs md:text-sm font-black tracking-widest uppercase">
+      <div className="border-2 border-accent/60 text-accent px-3 py-1 text-xs md:text-sm font-black tracking-widest uppercase">
         {text}
       </div>
     </div>
@@ -115,7 +115,7 @@ export default function TermsPage() {
               <div className="absolute -right-1 top-1/2 -translate-y-1/2 w-2 h-2 bg-secondary animate-pulse rounded-full" />
             </div>
 
-            <h1 className="text-h1 md:text-display text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-500 uppercase tracking-tighter mb-6">
+            <h1 className="text-h1 md:text-display text-foreground uppercase tracking-tighter mb-6">
               Terms of Survival
             </h1>
 
