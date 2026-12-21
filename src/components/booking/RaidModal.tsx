@@ -42,7 +42,7 @@ export function RaidModal({ raid, escortFee, onRetry, onClose }: RaidModalProps)
             been reset, as is tradition.
           </p>
 
-          <div className="flex flex-col gap-2 sm:flex-row">
+          <div className="flex flex-col gap-2">
             <Button className="flex-1 rounded-none" onClick={onRetry}>
               <Radio className="mr-2 h-4 w-4" aria-hidden="true" />
               Retry with escort (+{escortFee})
