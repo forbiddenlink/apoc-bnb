@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.5.1](https://github.com/forbiddenlink/apoc-bnb/compare/v1.5.0...v1.5.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* clear accessibility failures and AI-template tells ([#152](https://github.com/forbiddenlink/apoc-bnb/issues/152)) ([6158f66](https://github.com/forbiddenlink/apoc-bnb/commit/6158f662eca7960f17b49f6c23f92add6b7a610e))
+* **deps:** bump next to 16.5.3 (Dec 15 security release) ([#154](https://github.com/forbiddenlink/apoc-bnb/issues/154)) ([29e909c](https://github.com/forbiddenlink/apoc-bnb/commit/29e909c9d82b03ea5d81f792d778215243c1c555))
+* **deps:** move parse5 to 8.1.1 for GHSA-wp8c-jm64-5g84 ([#155](https://github.com/forbiddenlink/apoc-bnb/issues/155)) ([bb8e6ee](https://github.com/forbiddenlink/apoc-bnb/commit/bb8e6eefc0e384807581749eb434bd97b0179e24))
+
 ## [1.5.0](https://github.com/forbiddenlink/apoc-bnb/compare/v1.4.0...v1.5.0) (2026-12-21)
 
 
