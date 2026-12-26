@@ -5,6 +5,8 @@ let client: Promise<PostHog | null> | null = null;
 /** Analytics waits this long after the load event, so it never competes with the first paint. */
 const AFTER_LOAD_DELAY_MS = 2000;
 
+const LOCAL_HOSTS = ["localhost", "127.0.0.1"];
+
 /** Resolves once the page has loaded, the delay has passed and the main thread is idle. */
 const afterPageLoad = (): Promise<void> =>
   new Promise((resolve) => {
@@ -30,6 +32,8 @@ const afterPageLoad = (): Promise<void> =>
 export const loadPostHog = (): Promise<PostHog | null> => {
   const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
   if (typeof window === "undefined" || !key) return Promise.resolve(null);
+  // Local production builds carry the live key, so check the host as well.
+  if (LOCAL_HOSTS.includes(window.location.hostname)) return Promise.resolve(null);
 
   client ??= afterPageLoad().then(() => import("posthog-js")).then(({ default: posthog }) => {
     posthog.init(key, {
@@ -42,6 +46,8 @@ export const loadPostHog = (): Promise<PostHog | null> => {
         if (process.env.NODE_ENV === "development") ph.opt_out_capturing();
       },
     });
+    // Every app shares one PostHog project, so each event names its app.
+    posthog.register({ app: "apoc-bnb" });
     return posthog;
   });
   return client;
