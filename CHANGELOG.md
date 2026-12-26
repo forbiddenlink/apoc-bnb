@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.2](https://github.com/forbiddenlink/apoc-bnb/compare/v1.5.1...v1.5.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* tag PostHog events and stop sending from localhost ([#157](https://github.com/forbiddenlink/apoc-bnb/issues/157)) ([3630d0a](https://github.com/forbiddenlink/apoc-bnb/commit/3630d0af7b78ca7941bf48084a946922ed76cebe))
+
 ## [1.5.1](https://github.com/forbiddenlink/apoc-bnb/compare/v1.5.0...v1.5.1) (2026-12-22)
 
 
