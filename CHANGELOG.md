@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.3](https://github.com/forbiddenlink/apoc-bnb/compare/v1.5.2...v1.5.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* **reviews:** format review months in UTC ([#159](https://github.com/forbiddenlink/apoc-bnb/issues/159)) ([7340a3f](https://github.com/forbiddenlink/apoc-bnb/commit/7340a3f73450aad4d79a138ef167f95c7ac5d8ae))
+
 ## [1.5.2](https://github.com/forbiddenlink/apoc-bnb/compare/v1.5.1...v1.5.2) (2026-12-26)
 
 
