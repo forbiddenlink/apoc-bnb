@@ -11,7 +11,10 @@ interface ReviewCardProps {
 export function ReviewCard({ review, hostName = "The host" }: ReviewCardProps) {
   const date = new Date(review.date).toLocaleDateString('en-US', {
     month: 'long',
-    year: 'numeric'
+    year: 'numeric',
+    // Review dates are plain days, parsed as UTC. A local zone west of UTC shows the
+    // previous month for the 1st and differs from the server (React #418).
+    timeZone: 'UTC'
   });
 
   return (
