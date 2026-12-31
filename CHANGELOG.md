@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.4](https://github.com/forbiddenlink/apoc-bnb/compare/v1.5.3...v1.5.4) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** raise glob, ws to patched versions ([#162](https://github.com/forbiddenlink/apoc-bnb/issues/162)) ([d30b234](https://github.com/forbiddenlink/apoc-bnb/commit/d30b2346bb23ded7367a99a23aa1cdeafd1613cc))
+
 ## [1.5.3](https://github.com/forbiddenlink/apoc-bnb/compare/v1.5.2...v1.5.3) (2026-12-28)
 
 
