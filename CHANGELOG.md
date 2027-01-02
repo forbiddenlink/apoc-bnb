@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.5](https://github.com/forbiddenlink/apoc-bnb/compare/v1.5.4...v1.5.5) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** raise stale minimatch security floor ([#166](https://github.com/forbiddenlink/apoc-bnb/issues/166)) ([416e913](https://github.com/forbiddenlink/apoc-bnb/commit/416e9138af22f043f2dfc53ca1cd10e19108396f))
+
 ## [1.5.4](https://github.com/forbiddenlink/apoc-bnb/compare/v1.5.3...v1.5.4) (2026-12-31)
 
 
